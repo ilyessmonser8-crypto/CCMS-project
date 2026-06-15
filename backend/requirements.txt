@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic[email]
+python-jose[cryptography]
+passlib[bcrypt]
+reportlab
+python-multipart
+bcrypt==3.2.0
+email-validator
+scikit-learn
+joblib
+pandas
+openpyxl

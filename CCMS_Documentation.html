@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CCMS — Atijari Bank: Technical Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── Cover page ── */
+    .cover {
+      background: linear-gradient(135deg, #0d1b2a 0%, #003d99 60%, #0055cc 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+    }
+    .cover-icon { font-size: 5rem; margin-bottom: 24px; }
+    .cover-title { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .cover-sub { font-size: 1.2rem; font-weight: 300; opacity: 0.85; margin-bottom: 40px; }
+    .cover-divider { width: 80px; height: 3px; background: rgba(255,255,255,0.4); margin: 0 auto 40px; border-radius: 2px; }
+    .cover-meta { font-size: 0.9rem; opacity: 0.7; line-height: 2; }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 6px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 24px;
+    }
+
+    /* ── Body layout ── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 56px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .section-num {
+      background: #003d99;
+      color: white;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .section-title { font-size: 1.45rem; font-weight: 700; color: #0f172a; }
+
+    h3 { font-size: 1.1rem; font-weight: 700; color: #1e3a5f; margin: 28px 0 10px; }
+    h4 { font-size: 0.95rem; font-weight: 600; color: #334155; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    p { margin-bottom: 12px; color: #334155; }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    thead { background: #1e3a5f; color: white; }
+    thead th { padding: 11px 16px; text-align: left; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:nth-child(even) { background: #f1f5f9; }
+    tbody tr:nth-child(odd) { background: #ffffff; }
+    tbody td { padding: 10px 16px; color: #1e293b; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ── Code / pre ── */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #e8edf5;
+      color: #003d99;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.87em;
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    /* ── Info boxes ── */
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid #003d99;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+      color: #1e3a5f;
+    }
+    .warn-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+      color: #92400e;
+    }
+
+    /* ── Metric cards ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 4px; }
+    .card-value { font-size: 1.3rem; font-weight: 700; color: #003d99; }
+    .card-desc { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; }
+
+    /* ── Flow steps ── */
+    .flow { margin: 16px 0 24px; }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .flow-num {
+      background: #003d99;
+      color: white;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .flow-text { color: #334155; font-size: 0.93rem; }
+    .flow-arrow { text-align: center; color: #94a3b8; font-size: 1.1rem; margin-left: 13px; }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-orange { background: #fef3c7; color: #b45309; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+
+    /* ── TOC ── */
+    .toc { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px 32px; margin: 0 0 40px; }
+    .toc-title { font-weight: 700; font-size: 1rem; color: #0f172a; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .toc ol { padding-left: 20px; }
+    .toc li { padding: 4px 0; color: #334155; font-size: 0.93rem; }
+
+    /* ── Print ── */
+    @media print {
+      .cover { min-height: auto; padding: 80px 60px; }
+      .content { padding: 40px; }
+      pre { font-size: 0.75rem; }
+      .section-header { margin-top: 36px; }
+      body { font-size: 13px; }
+    }
+
+    /* ── Utility ── */
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    ul li { margin-bottom: 5px; color: #334155; }
+    strong { color: #0f172a; }
+    .muted { color: #64748b; font-size: 0.88rem; }
+    .mt { margin-top: 16px; }
+    .arch-diagram {
+      background: #0f172a;
+      color: #94a3b8;
+      border-radius: 10px;
+      padding: 24px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      margin: 16px 0 24px;
+    }
+    .arch-diagram .hi { color: #60a5fa; }
+    .arch-diagram .hi2 { color: #34d399; }
+    .arch-diagram .hi3 { color: #f59e0b; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-icon">🏦</div>
+  <div class="cover-title">CCMS — Atijari Bank</div>
+  <div class="cover-sub">Credit Client Management System<br>Technical Documentation</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    Tunisia · TND (Tunisian Dinar)<br>
+    Stack: FastAPI · Streamlit · SQLite · scikit-learn<br>
+    Risk framework: Basel II · IFRS 9
+  </div>
+  <div class="cover-badge">Version 2.0.0 — Internal / Confidential</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     BODY
+══════════════════════════════════════════════════════════════════ -->
+<div class="content">
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li>What the Application Does</li>
+      <li>System Architecture</li>
+      <li>Backend — API Server</li>
+      <li>Database Layer</li>
+      <li>Authentication &amp; Security</li>
+      <li>Credit Scoring Engine</li>
+      <li>Other Backend Modules</li>
+      <li>Frontend — User Interface</li>
+      <li>Key User Flows</li>
+      <li>Technology Stack Summary</li>
+    </ol>
+  </div>
+
+  <!-- ── 1. What it does ── -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">What the Application Does</div>
+  </div>
+
+  <p>
+    The <strong>Credit Client Management System (CCMS)</strong> is a full-stack banking application
+    built for <strong>Atijari Bank (Tunisia)</strong>. It gives bank agents and administrators
+    a single platform to manage clients, evaluate credit risk using an AI-powered scoring engine,
+    monitor the loan portfolio, and import data in bulk.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Client Management</div>
+      <div class="card-value">👥</div>
+      <div class="card-desc">Register, search, edit, and delete client profiles</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Credit Decisions</div>
+      <div class="card-value">💳</div>
+      <div class="card-desc">AI scoring: PD, LGD, EAD, Expected Loss</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Portfolio Analytics</div>
+      <div class="card-value">📊</div>
+      <div class="card-desc">BI dashboards, risk distribution, IFRS 9 staging</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Bulk Import</div>
+      <div class="card-value">📥</div>
+      <div class="card-desc">Excel/CSV ETL pipeline for mass client onboarding</div>
+    </div>
+    <div class="card">
+      <div class="card-label">PDF Reports</div>
+      <div class="card-value">📄</div>
+      <div class="card-desc">Downloadable loan report with full risk breakdown</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Audit Trail</div>
+      <div class="card-value">🔒</div>
+      <div class="card-desc">Every action logged with user identity and timestamp</div>
+    </div>
+  </div>
+
+  <!-- ── 2. Architecture ── -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">System Architecture</div>
+  </div>
+
+  <p>
+    The application is split into two independent processes that communicate over HTTP.
+    The <strong>frontend</strong> (what the agent sees in the browser) never touches the
+    database directly — every read and write goes through the <strong>backend API</strong>.
+  </p>
+
+  <div class="arch-diagram">
+<span class="hi">┌──────────────────────────────┐</span>         HTTP / REST         <span class="hi">┌──────────────────────────────┐</span>
+<span class="hi">│   FRONTEND  (Streamlit)      │</span>  ◄──────────────────────────►  <span class="hi">│   BACKEND  (FastAPI)         │</span>
+<span class="hi">│   frontend/app.py            │</span>       port 8501 → 8000        <span class="hi">│   backend/main.py            │</span>
+<span class="hi">│   Browser  :  8501           │</span>                               <span class="hi">│   API Server  :  8000        │</span>
+<span class="hi">└──────────────────────────────┘</span>                               <span class="hi">└──────────────┬───────────────┘</span>
+                                                                              │
+                                                               <span class="hi2">┌──────────────▼───────────────┐</span>
+                                                               <span class="hi2">│   SQLite Database            │</span>
+                                                               <span class="hi2">│   backend/bank.db            │</span>
+                                                               <span class="hi2">└──────────────────────────────┘</span>
+                                                                              │
+                                                               <span class="hi3">┌──────────────▼───────────────┐</span>
+                                                               <span class="hi3">│   ML Model Artifact          │</span>
+                                                               <span class="hi3">│   ml_models/credit_risk.joblib│</span>
+                                                               <span class="hi3">└──────────────────────────────┘</span>
+  </div>
+
+  <div class="info-box">
+    <strong>How to start the system:</strong> Two terminal windows are needed simultaneously.
+    <br><code>cd backend &amp;&amp; uvicorn main:app --reload</code> &nbsp;(starts the API on port 8000)
+    <br><code>cd frontend &amp;&amp; streamlit run app.py</code> &nbsp;(starts the UI on port 8501)
+  </div>
+
+  <!-- ── 3. Backend ── -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Backend — API Server (<code>backend/main.py</code>)</div>
+  </div>
+
+  <p>
+    Built with <strong>FastAPI</strong> (Python). It exposes a REST API — a set of URLs
+    (endpoints) that the frontend calls to read or modify data. FastAPI automatically
+    generates interactive API documentation at <code>http://127.0.0.1:8000/docs</code>.
+  </p>
+
+  <h3>Authentication Endpoints</h3>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Method</th><th>Who can call</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/token</code></td><td><span class="badge badge-blue">POST</span></td><td>Public</td><td>Login — verifies credentials, returns a JWT access token</td></tr>
+      <tr><td><code>/register/</code></td><td><span class="badge badge-blue">POST</span></td><td>Admin only</td><td>Create a new user account (agent or admin)</td></tr>
+      <tr><td><code>/health</code></td><td><span class="badge badge-green">GET</span></td><td>Public</td><td>Database connectivity and active model status check</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Client Endpoints</h3>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Method</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/clients/</code></td><td><span class="badge badge-green">GET</span></td><td>Return the full list of clients</td></tr>
+      <tr><td><code>/clients/</code></td><td><span class="badge badge-blue">POST</span></td><td>Add a new client (validates unique CIN, auto-generates account number)</td></tr>
+      <tr><td><code>/clients/mass_analysis/</code></td><td><span class="badge badge-green">GET</span></td><td>Run the scoring model on every client for a given loan amount at once</td></tr>
+      <tr><td><code>/clients/{id}</code></td><td><span class="badge badge-green">GET</span></td><td>Get one client's full profile</td></tr>
+      <tr><td><code>/clients/{id}</code></td><td><span class="badge badge-orange">PUT</span></td><td>Update selected fields of an existing client</td></tr>
+      <tr><td><code>/clients/{id}</code></td><td><span class="badge badge-red">DELETE</span></td><td>Delete client and all their loans (admin only)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Loan Endpoints</h3>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Method</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/loans/preview/</code></td><td><span class="badge badge-green">GET</span></td><td>Score a loan and return full risk analysis <em>without saving</em> — used as a preview before the agent confirms</td></tr>
+      <tr><td><code>/loans/</code></td><td><span class="badge badge-blue">POST</span></td><td>Submit and save a loan application (runs scoring, stores result)</td></tr>
+      <tr><td><code>/loans/</code></td><td><span class="badge badge-green">GET</span></td><td>List all loans across all clients</td></tr>
+      <tr><td><code>/loans/{id}/report</code></td><td><span class="badge badge-green">GET</span></td><td>Generate and download a PDF report for a specific loan</td></tr>
+      <tr><td><code>/loans/{id}</code></td><td><span class="badge badge-red">DELETE</span></td><td>Delete a loan record (admin only)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Model &amp; Analytics Endpoints</h3>
+  <table>
+    <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/model/info/</code></td><td>Returns which model is active (ML or scorecard), its version, AUC, and decision threshold</td></tr>
+      <tr><td><code>/dashboard/summary/</code></td><td>Portfolio-level KPIs: total clients, loan counts by status, IFRS 9 stage distribution</td></tr>
+      <tr><td><code>/admin/etl/run</code></td><td>Trigger an ETL import from an uploaded Excel/CSV file</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 4. Database ── -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Database Layer (<code>backend/models.py</code>)</div>
+  </div>
+
+  <p>
+    The application uses <strong>SQLite</strong> (a single file: <code>bank.db</code>) managed
+    through <strong>SQLAlchemy ORM</strong>. On every startup, the schema is created if it does
+    not exist, and two migration functions safely add any missing columns to existing databases
+    without losing data.
+  </p>
+
+  <h3>Four Tables</h3>
+
+  <h4>users</h4>
+  <table>
+    <thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Integer PK</td><td>Auto-increment</td></tr>
+      <tr><td><code>username</code></td><td>String</td><td>Unique, 3–50 chars</td></tr>
+      <tr><td><code>hashed_pw</code></td><td>String</td><td>bcrypt hash — password never stored in plain text</td></tr>
+      <tr><td><code>role</code></td><td>String</td><td><code>admin</code> or <code>agent</code></td></tr>
+    </tbody>
+  </table>
+
+  <h4>clients</h4>
+  <p>Stores the full client profile. Key columns:</p>
+  <table>
+    <thead><tr><th>Column group</th><th>Fields</th></tr></thead>
+    <tbody>
+      <tr><td>Identity</td><td>full_name, date_of_birth, national_id (unique), phone_number, email (unique)</td></tr>
+      <tr><td>Address</td><td>address, city, region, postal_code, country (default: Tunisia)</td></tr>
+      <tr><td>Banking</td><td>client_type (Individual / Corporate), account_number (unique, auto-generated), account_balance, credit_score (0–850), income, employment_status</td></tr>
+      <tr><td>Metadata</td><td>status (Active / Inactive / Suspended), registration_date, last_updated, notes</td></tr>
+    </tbody>
+  </table>
+
+  <h4>loans</h4>
+  <table>
+    <thead><tr><th>Column</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>client_id</code></td><td>Foreign key to clients</td></tr>
+      <tr><td><code>amount</code></td><td>Requested loan amount (TND)</td></tr>
+      <tr><td><code>status</code></td><td>Approved / Rejected / Pending</td></tr>
+      <tr><td><code>probability_of_default</code></td><td>PD score from the model (0–1)</td></tr>
+      <tr><td><code>loss_given_default</code></td><td>LGD score (0.25–0.75)</td></tr>
+      <tr><td><code>exposure_at_default</code></td><td>EAD in TND (amount × CCF)</td></tr>
+      <tr><td><code>expected_loss</code></td><td>EL = PD × LGD × EAD in TND</td></tr>
+      <tr><td><code>model_version</code></td><td>Which model version produced this decision</td></tr>
+      <tr><td><code>created_at</code></td><td>Timestamp of the loan application</td></tr>
+    </tbody>
+  </table>
+
+  <h4>audit_logs</h4>
+  <p>
+    Every significant action is recorded — logins, client additions, updates, deletions,
+    loan submissions. Each record captures the user ID, action type, a human-readable
+    description, and a timestamp. This cannot be disabled or bypassed through the UI.
+  </p>
+
+  <!-- ── 5. Auth & Security ── -->
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Authentication &amp; Security (<code>backend/auth.py</code>)</div>
+  </div>
+
+  <h3>How Login Works</h3>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-text">Agent submits username + password in the browser</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-text">Backend looks up the user in the <code>users</code> table and verifies the password against the stored <strong>bcrypt hash</strong></div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-text">If correct, a <strong>JWT (JSON Web Token)</strong> is issued. The token encodes the username, role, and user ID, and has an expiry time</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-text">The frontend stores the token in memory and sends it in the <code>Authorization: Bearer &lt;token&gt;</code> header on every subsequent API call</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step"><div class="flow-num">5</div><div class="flow-text">The backend validates the token signature and expiry on every request before processing it</div></div>
+  </div>
+
+  <h3>Role-Based Access Control (RBAC)</h3>
+  <table>
+    <thead><tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-blue">agent</span></td>
+        <td>Add clients, view clients, submit loans, preview credit decisions, view analytics</td>
+        <td>Delete clients or loans, register new users, access ETL pipeline</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">admin</span></td>
+        <td>Everything an agent can do, plus: delete clients/loans, register new users, run ETL imports</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Security Controls Summary</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Implementation</th></tr></thead>
+    <tbody>
+      <tr><td>Password storage</td><td>bcrypt hashed — the plain-text password is never stored anywhere</td></tr>
+      <tr><td>Session tokens</td><td>JWT with expiry — token is checked on every API request</td></tr>
+      <tr><td>Endpoint protection</td><td>Every endpoint (except login and health-check) requires a valid token</td></tr>
+      <tr><td>Admin-only operations</td><td>A secondary <code>require_admin</code> guard checks the role inside the token</td></tr>
+      <tr><td>Input validation</td><td>Pydantic schemas reject malformed or out-of-range data before it reaches the database</td></tr>
+      <tr><td>Duplicate prevention</td><td>Unique constraints on national_id, email, account_number — enforced at DB level</td></tr>
+      <tr><td>Audit trail</td><td>Every login, add, update, and delete is recorded with user identity and timestamp</td></tr>
+      <tr><td>CORS</td><td>Backend only accepts requests from <code>localhost:8501</code> (the frontend)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 6. Scoring Engine ── -->
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">Credit Scoring Engine (<code>backend/scoring.py</code>)</div>
+  </div>
+
+  <p>
+    This is the core intelligence of the application. For every loan application,
+    it computes four standard banking risk metrics aligned with <strong>Basel II</strong>
+    and <strong>IFRS 9</strong> regulations:
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">PD — Probability of Default</div>
+      <div class="card-value" style="color:#dc2626">0–100%</div>
+      <div class="card-desc">Likelihood the client will not repay the loan</div>
+    </div>
+    <div class="card">
+      <div class="card-label">LGD — Loss Given Default</div>
+      <div class="card-value" style="color:#d97706">25–75%</div>
+      <div class="card-desc">Fraction of the loan amount lost if default occurs</div>
+    </div>
+    <div class="card">
+      <div class="card-label">EAD — Exposure at Default</div>
+      <div class="card-value" style="color:#7c3aed">TND</div>
+      <div class="card-desc">Total amount at risk at the moment of default</div>
+    </div>
+    <div class="card">
+      <div class="card-label">EL — Expected Loss</div>
+      <div class="card-value" style="color:#0f172a">PD × LGD × EAD</div>
+      <div class="card-desc">The monetary risk the bank carries on this loan</div>
+    </div>
+  </div>
+
+  <h3>Dual-Mode Design</h3>
+  <p>
+    The engine always tries to use the trained ML model first. If the model file is not present,
+    it falls back to a transparent scorecard — the API response structure is identical either way,
+    so the frontend works without change.
+  </p>
+
+  <table>
+    <thead><tr><th>Mode</th><th>When active</th><th>How it works</th><th>AUC</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-green">ML Mode</span></td>
+        <td>When <code>ml_models/credit_risk_model.joblib</code> exists</td>
+        <td>Logistic Regression for PD; linear regression for LGD; trained on historical bank data</td>
+        <td>0.9415</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-orange">Scorecard Fallback</span></td>
+        <td>When no model file is found</td>
+        <td>Interpretable points-based system using the same risk factors (debt ratio, credit score, employment, LTI)</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Input Features (8 Variables)</h3>
+  <table>
+    <thead><tr><th>Feature</th><th>Source</th><th>What it measures</th></tr></thead>
+    <tbody>
+      <tr><td><code>income</code></td><td>Client profile</td><td>Monthly income in TND</td></tr>
+      <tr><td><code>amount</code></td><td>Loan request</td><td>Requested loan amount in TND</td></tr>
+      <tr><td><code>credit_score</code></td><td>Client profile</td><td>Credit history score (0–850 scale)</td></tr>
+      <tr><td><code>employment_status</code></td><td>Client profile</td><td>Employed / Self-Employed / Unemployed / Retired / Student</td></tr>
+      <tr><td><code>account_balance</code></td><td>Client profile</td><td>Current account balance in TND</td></tr>
+      <tr><td><code>debt_ratio</code></td><td>Computed</td><td>Monthly installment ÷ monthly income</td></tr>
+      <tr><td><code>loan_to_income</code></td><td>Computed</td><td>Loan amount ÷ annual income</td></tr>
+      <tr><td><code>balance_coverage</code></td><td>Computed</td><td>Account balance ÷ loan amount</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Decision Rules (Hard Overrides)</h3>
+  <p>Applied on top of the model output to prevent contradictory decisions:</p>
+  <table>
+    <thead><tr><th>Condition</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>Debt ratio &gt; 40% <em>or</em> credit score &lt; 550 <em>or</em> LTI &gt; 10× <em>or</em> PD &gt; 55%</td><td><span class="badge badge-red">Rejected</span> — hard reject, overrides everything</td></tr>
+      <tr><td>PD &lt; 15%, debt ratio ≤ 35%, LTI ≤ 7×, credit score ≥ 700</td><td><span class="badge badge-green">Approved</span> — all indicators green</td></tr>
+      <tr><td>PD &lt; decision threshold (30% default)</td><td><span class="badge badge-green">Approved</span></td></tr>
+      <tr><td>PD between threshold and 60%</td><td><span class="badge badge-orange">Pending</span> — manual review recommended</td></tr>
+      <tr><td>PD ≥ 60%</td><td><span class="badge badge-red">Rejected</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>EAD — Basel II CCF Formula</h3>
+  <p>
+    The Exposure at Default uses the <strong>Credit Conversion Factor</strong> method from Basel II,
+    which is more reliable than regression-based EAD for retail unsecured loans:
+  </p>
+  <table>
+    <thead><tr><th>Risk Level</th><th>CCF Multiplier</th><th>EAD</th></tr></thead>
+    <tbody>
+      <tr><td>Low risk (PD &lt; 30%)</td><td>1.00×</td><td>Exactly the requested amount</td></tr>
+      <tr><td>Medium risk (30% ≤ PD &lt; 60%)</td><td>1.05×</td><td>Amount + 5% utilization buffer</td></tr>
+      <tr><td>High risk (PD ≥ 60%)</td><td>1.10×</td><td>Amount + 10% utilization buffer</td></tr>
+    </tbody>
+  </table>
+
+  <h3>IFRS 9 Staging</h3>
+  <table>
+    <thead><tr><th>Stage</th><th>Condition</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge badge-green">Stage 1</span></td><td>PD &lt; 5%</td><td>Performing — 12-month ECL provisioning</td></tr>
+      <tr><td><span class="badge badge-orange">Stage 2</span></td><td>5% ≤ PD &lt; 30%</td><td>Underperforming — lifetime ECL provisioning</td></tr>
+      <tr><td><span class="badge badge-red">Stage 3</span></td><td>PD ≥ 30%</td><td>Credit-impaired — full lifetime ECL provisioning</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 7. Other Backend Modules ── -->
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">Other Backend Modules</div>
+  </div>
+
+  <table>
+    <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>etl.py</code></td>
+        <td>ETL (Extract-Transform-Load) pipeline. Accepts Excel or CSV uploads, maps column aliases, cleans data types, inserts new clients, and returns a summary of inserted / skipped / error rows.</td>
+      </tr>
+      <tr>
+        <td><code>dashboard.py</code></td>
+        <td>Analytics API routes: portfolio summary, IFRS 9 stage counts, risk distribution. These power the BI Dashboard in the frontend.</td>
+      </tr>
+      <tr>
+        <td><code>train_ml_model.py</code></td>
+        <td>Standalone training script. Reads client + loan data from the database, engineers features, trains PD (Logistic Regression) and LGD (Ridge Regression) models, evaluates them, and saves the artifact to <code>ml_models/credit_risk_model.joblib</code>.</td>
+      </tr>
+      <tr>
+        <td><code>database.py</code></td>
+        <td>SQLAlchemy engine and session factory. Also defines the <code>get_db()</code> dependency that FastAPI injects into every route handler.</td>
+      </tr>
+      <tr>
+        <td><code>schemas.py</code></td>
+        <td>Pydantic data models for request validation. Defines what fields are required, their types, length limits, and valid values before any data touches the database.</td>
+      </tr>
+      <tr>
+        <td><code>mass_analysis.py</code></td>
+        <td>CLI utility. Simulates a given loan amount across all clients and prints a summary — useful for offline batch analysis without opening the UI.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── 8. Frontend ── -->
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">Frontend — User Interface (<code>frontend/</code>)</div>
+  </div>
+
+  <p>
+    Built with <strong>Streamlit</strong> — a Python framework that renders interactive web
+    dashboards without requiring JavaScript. The frontend has <strong>no database access</strong>;
+    it calls the backend API for all data and sends the user's JWT token on every call.
+  </p>
+
+  <h3>File Structure</h3>
+  <pre><code>frontend/
+├── app.py              ← Orchestrator: login gate, sidebar, page router
+├── helpers.py          ← Shared utilities: API calls, caching, navigation, formatting
+├── _pages/
+│   ├── dashboard.py    ← Home page — KPIs, mass analysis, charts
+│   ├── bi.py           ← BI Dashboard — 6 analytics tabs
+│   ├── add_client.py   ← Add client form — 3 tabs (identity / address / finances)
+│   ├── client_list.py  ← Client list — search, filter, inline edit, credit history
+│   └── credit.py       ← Credit decision page — scoring, gauges, confirm/cancel
+├── admin_elt.py        ← Admin ETL panel (file upload, import, summary)
+└── components/
+    └── client_import.py  ← Reusable Excel/CSV import widget</code></pre>
+
+  <h3><code>app.py</code> — The Orchestrator</h3>
+  <p>The entry point. It does four things on every page load:</p>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><strong>Login gate</strong> — if no token is in the session, shows the login form, calls <code>POST /token</code>, stores the JWT</div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><strong>Data loading</strong> — calls <code>GET /clients/</code> and <code>GET /loans/</code>. Results are cached for 15 seconds to avoid redundant API calls on every button click</div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>Sidebar</strong> — user badge with role, navigation buttons, model status indicator, refresh and logout buttons</div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><strong>Page routing</strong> — reads the current page from session state and calls the matching page module's <code>render()</code> function</div></div>
+  </div>
+
+  <h3><code>helpers.py</code> — Shared Utilities</h3>
+  <p>Every page module imports from this file. Key utilities:</p>
+  <table>
+    <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>api_get / post / put / delete()</code></td><td>Wraps <code>requests</code> library; automatically injects the <code>Authorization: Bearer</code> header from session state</td></tr>
+      <tr><td><code>load_clients(_tok)</code></td><td>Cached API call (15s TTL) — avoids fetching all clients on every UI interaction</td></tr>
+      <tr><td><code>load_loans(_tok)</code></td><td>Same, for loans</td></tr>
+      <tr><td><code>refresh()</code></td><td>Clears both caches, forcing fresh data on the next render (called after any write operation)</td></tr>
+      <tr><td><code>navigate(page)</code></td><td>Updates session state to switch to a different page</td></tr>
+      <tr><td><code>status_badge(s)</code></td><td>Returns label + colors for Approved / Rejected / Pending / None</td></tr>
+      <tr><td><code>score_info(score)</code></td><td>Returns rating label + color for credit scores (Excellent / Bon / Correct / Faible / Très Faible)</td></tr>
+      <tr><td><code>api_error(r)</code></td><td>Extracts a human-readable error message from any API response</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The Five Pages</h3>
+  <table>
+    <thead><tr><th>Page</th><th>File</th><th>Key features</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Tableau de bord</strong></td>
+        <td><code>_pages/dashboard.py</code></td>
+        <td>5 KPI cards (clients, loans, approved, rejected, pending); mass analysis simulator; donut chart; top-5 high-risk loans</td>
+      </tr>
+      <tr>
+        <td><strong>BI Dashboard</strong></td>
+        <td><code>_pages/bi.py</code></td>
+        <td>6 analytics tabs: portfolio summary, risk analysis, credit distribution, expected loss breakdown, full data table, Power BI embed placeholder</td>
+      </tr>
+      <tr>
+        <td><strong>Ajouter un client</strong></td>
+        <td><code>_pages/add_client.py</code></td>
+        <td>3-tab form: Identity (name, DOB, CIN, phone, email) / Address (Tunisian defaults: Tunis, Grand Tunis) / Finances (income in TND, balance, credit score, employment)</td>
+      </tr>
+      <tr>
+        <td><strong>Liste des clients</strong></td>
+        <td><code>_pages/client_list.py</code></td>
+        <td>Search by name/CIN/city/email; filter by decision status and client type; inline edit form per client; loan history tab; admin-only delete with confirmation</td>
+      </tr>
+      <tr>
+        <td><strong>Décision de Crédit</strong></td>
+        <td><code>_pages/credit.py</code></td>
+        <td>Client selector; amount input; preview (no save); PD gauge chart; risk factors &amp; positive factors panel; confirm or cancel buttons; shows balloons on approval</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── 9. Key User Flows ── -->
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-title">Key User Flows</div>
+  </div>
+
+  <h3>Login Flow</h3>
+  <pre><code>Agent opens browser (port 8501)
+  → enters username + password
+  → frontend: POST /token
+  → backend: bcrypt.verify(password, stored_hash)
+  → returns JWT { sub, role, user_id }
+  → stored in st.session_state.token
+  → page switches to dashboard</code></pre>
+
+  <h3>Add a Client</h3>
+  <pre><code>Agent fills the 3-tab form → clicks Submit
+  → frontend: POST /clients/ { full_name, CIN, income, ... }
+  → backend: validates schema (Pydantic)
+  → checks CIN uniqueness in DB
+  → auto-generates account number (ATJ + 10 digits)
+  → inserts into clients table
+  → writes audit log: "Client X added by agent Y"
+  → frontend: clears cache, reloads client list</code></pre>
+
+  <h3>Credit Decision Flow</h3>
+  <pre><code>Agent selects client + enters loan amount → clicks Analyze
+  → frontend: GET /loans/preview/?client_id=X&amount=Y   ← NO save
+  → backend: loads client profile from DB
+  → calls calculate_credit_risk(income, amount, score, employment, balance)
+  → returns: PD, LGD, EAD, EL, recommendation, risk_factors, IFRS9 stage
+  → frontend displays: gauge chart, risk panel, decision banner
+
+Agent reviews → clicks Confirm
+  → frontend: POST /loans/ { client_id, amount }
+  → backend: re-runs scoring, saves Loan row to DB
+  → writes audit log
+  → frontend: clears cache, shows success + balloons if Approved</code></pre>
+
+  <h3>PDF Report</h3>
+  <pre><code>Agent clicks Download Report on a loan
+  → frontend: GET /loans/{id}/report
+  → backend: queries loan + client from DB
+  → generates PDF with ReportLab:
+      - Client header (name, CIN, account number)
+      - Risk metrics table (PD, LGD, EAD, EL in TND)
+      - Decision banner
+      - IFRS 9 stage
+  → returns PDF file as download</code></pre>
+
+  <h3>Bulk Import (Admin only)</h3>
+  <pre><code>Admin navigates to ETL page
+  → uploads Excel or CSV file
+  → frontend: POST /admin/etl/run
+  → backend (etl.py):
+      - reads file rows
+      - maps column aliases (e.g. "account_balance_tnd" → "account_balance")
+      - validates and cleans data types
+      - inserts new clients (skips duplicates)
+      - returns { inserted, skipped, errors }
+  → frontend shows summary with error details</code></pre>
+
+  <!-- ── 10. Tech Stack ── -->
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title">Technology Stack Summary</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Layer</th><th>Technology</th><th>Why it was chosen</th></tr></thead>
+    <tbody>
+      <tr><td>Backend API</td><td>FastAPI (Python 3.x)</td><td>Fast, type-safe, auto-generates interactive API docs at <code>/docs</code></td></tr>
+      <tr><td>Database</td><td>SQLite + SQLAlchemy ORM</td><td>Zero-config, single file, no separate DB server needed for a prototype</td></tr>
+      <tr><td>Frontend UI</td><td>Streamlit (Python)</td><td>Rapid dashboard development in pure Python — no HTML/JS required</td></tr>
+      <tr><td>ML Models</td><td>scikit-learn + joblib</td><td>Logistic Regression (PD), Ridge Regression (LGD); persisted as a .joblib artifact</td></tr>
+      <tr><td>PDF Generation</td><td>ReportLab</td><td>Programmatic PDF creation; no external service required</td></tr>
+      <tr><td>Authentication</td><td>JWT (python-jose) + bcrypt (passlib)</td><td>Industry-standard stateless token auth and password hashing</td></tr>
+      <tr><td>HTTP Client</td><td>requests (Python)</td><td>Frontend → Backend API calls</td></tr>
+      <tr><td>Charts</td><td>Plotly (via Streamlit)</td><td>Interactive pie charts, gauge charts, bar charts</td></tr>
+      <tr><td>Risk Framework</td><td>Basel II + IFRS 9</td><td>EAD via CCF formula; IFRS 9 Stage 1/2/3 classification on every loan</td></tr>
+      <tr><td>Data Import</td><td>openpyxl / pandas</td><td>Excel and CSV parsing in the ETL pipeline</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Note for production deployment:</strong> The current setup uses SQLite and runs both
+    processes on a single machine. For a production environment, the recommended upgrades are:
+    PostgreSQL instead of SQLite, a proper WSGI server (e.g. Gunicorn) for the FastAPI backend,
+    a secrets manager for the JWT secret key, and HTTPS/TLS for all traffic.
+  </div>
+
+  <!-- Footer -->
+  <div style="margin-top:60px; padding-top:20px; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:0.82rem;">
+    CCMS — Atijari Bank &nbsp;·&nbsp; Internal Technical Documentation &nbsp;·&nbsp; Tunisia &nbsp;·&nbsp; TND
+  </div>
+
+</div>
+</body>
+</html>

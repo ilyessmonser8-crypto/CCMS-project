@@ -1,0 +1,524 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2026-06-08"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CCMS-BI"
+  DTS:CreatorName="CCMS"
+  DTS:DTSID="{E8B1F5A1-92D0-4B1C-A4DF-02D1E5F927D3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="DimClient_Load"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{A8E0F2B1-7A2D-4E1C-B2D9-05E2F59D168A}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  
+  <!-- Connection Managers -->
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9CF86FE9-5C32-4752-B4FF-1033C94D189A}"
+      DTS:ObjectName="SourceDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Operational;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WarehouseDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A97A2EFE-802B-4521-BD33-ECBD10B5C1B2}"
+      DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Warehouse;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+
+  <!-- Variables -->
+  <DTS:Variables />
+
+  <!-- Executables -->
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load DimClient"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task to load operational client data into DimClient"
+      DTS:DTSID="{7C1A2E3B-D5EF-462B-983C-D87189E653A2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load DimClient"
+      DTS:TaskContact="Performs high-performance ETL operations;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <!-- OLE DB Source -->
+            <component
+              refId="Package\DFT - Load DimClient\OLE DB Source - clients"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;7"
+              description="OLE DB Source - clients table"
+              name="OLE DB Source - clients"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowsetName">[dbo].[clients]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimClient\OLE DB Source - clients.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[id]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[id]"
+                      name="id" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[full_name]"
+                      dataType="wstr"
+                      length="255"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[full_name]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[full_name]"
+                      name="full_name" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[national_id]"
+                      dataType="wstr"
+                      length="50"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[national_id]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[national_id]"
+                      name="national_id" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[client_type]"
+                      dataType="wstr"
+                      length="50"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[client_type]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[client_type]"
+                      name="client_type" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[city]"
+                      dataType="wstr"
+                      length="100"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[city]"
+                      name="city" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[region]"
+                      dataType="wstr"
+                      length="100"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[region]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[region]"
+                      name="region" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[country]"
+                      dataType="wstr"
+                      length="100"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[country]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[country]"
+                      name="country" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[employment_status]"
+                      dataType="wstr"
+                      length="100"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[employment_status]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[employment_status]"
+                      name="employment_status" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[credit_score]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[credit_score]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[credit_score]"
+                      name="credit_score" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[income]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[income]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[income]"
+                      name="income" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[account_balance]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[account_balance]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[account_balance]"
+                      name="account_balance" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[full_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="full_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[national_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="national_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[client_type]"
+                      dataType="wstr"
+                      length="50"
+                      name="client_type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[region]"
+                      dataType="wstr"
+                      length="100"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="100"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[employment_status]"
+                      dataType="wstr"
+                      length="100"
+                      name="employment_status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[credit_score]"
+                      dataType="i4"
+                      name="credit_score" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[income]"
+                      dataType="r8"
+                      name="income" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].ExternalColumns[account_balance]"
+                      dataType="r8"
+                      name="account_balance" />
+                  </externalMetadataColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- Derived Column (Transformations) -->
+            <component
+              refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;0"
+              description="Computes credit_rating and SCD columns (row_effective_date, is_current, loaded_at)"
+              name="Derived Column - Add SCD and Audit Fields"
+              version="0">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Inputs[Derived Column Input].Columns[credit_score]"
+                      cachedDataType="i4"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[credit_score]" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output]"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[credit_rating]"
+                      dataType="wstr"
+                      length="50"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[credit_rating]"
+                      name="credit_rating"
+                      expression="[credit_score] &gt;= 750 ? &quot;Excellent&quot; : ([credit_score] &gt;= 700 ? &quot;Good&quot; : ([credit_score] &gt;= 600 ? &quot;Fair&quot; : ([credit_score] &gt;= 500 ? &quot;Poor&quot; : &quot;Very Poor&quot;)))" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[row_effective_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[row_effective_date]"
+                      name="row_effective_date"
+                      expression="GETDATE()" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[is_current]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[is_current]"
+                      name="is_current"
+                      expression="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[etl_loaded_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[etl_loaded_at]"
+                      name="etl_loaded_at"
+                      expression="GETDATE()" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- OLE DB Destination -->
+            <component
+              refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination - dim_client"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowsetName">[dbo].[dim_client]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WarehouseDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[id]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[client_id]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[id]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[full_name]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[full_name]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[full_name]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[national_id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[cin]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[national_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[client_type]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[client_type]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[client_type]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[city]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[region]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[region]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[region]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[country]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[employment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[employment_status]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[employment_status]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[credit_score]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[credit_score]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[credit_score]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[credit_rating]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[credit_rating]"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[credit_rating]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[income]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[income]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[income]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[account_balance]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[account_balance]"
+                      lineageId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output].Columns[account_balance]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[row_effective_date]"
+                      cachedDataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[row_effective_date]"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[row_effective_date]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[is_current]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[is_current]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].Columns[etl_loaded_at]"
+                      cachedDataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[etl_loaded_at]"
+                      lineageId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output].Columns[etl_loaded_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[client_sk]"
+                      dataType="i4"
+                      name="client_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[client_id]"
+                      dataType="i4"
+                      name="client_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[full_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="full_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[cin]"
+                      dataType="wstr"
+                      length="50"
+                      name="cin" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[client_type]"
+                      dataType="wstr"
+                      length="50"
+                      name="client_type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[region]"
+                      dataType="wstr"
+                      length="100"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="100"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[employment_status]"
+                      dataType="wstr"
+                      length="100"
+                      name="employment_status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[credit_score]"
+                      dataType="i4"
+                      name="credit_score" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[credit_rating]"
+                      dataType="wstr"
+                      length="50"
+                      name="credit_rating" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[income]"
+                      dataType="r8"
+                      name="income" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[account_balance]"
+                      dataType="r8"
+                      name="account_balance" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[row_effective_date]"
+                      dataType="dbTimeStamp"
+                      name="row_effective_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[row_expiry_date]"
+                      dataType="dbTimeStamp"
+                      name="row_expiry_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      dataType="i4"
+                      name="is_current" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input].ExternalColumns[etl_loaded_at]"
+                      dataType="dbTimeStamp"
+                      name="etl_loaded_at" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load DimClient.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load DimClient\OLE DB Source - clients.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load DimClient.Paths[Derived Column Output]"
+              endId="Package\DFT - Load DimClient\OLE DB Destination - dim_client.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load DimClient\Derived Column - Add SCD and Audit Fields.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+</DTS:Executable>

@@ -1,0 +1,499 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2026-06-08"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CCMS-BI"
+  DTS:CreatorName="CCMS"
+  DTS:DTSID="{B3F7A2C1-4E89-4D6A-9B1F-7C3D2E8A5F01}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="FactCreditDecisions_Load"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{D4E1B9A3-6F5C-4A2E-8D7B-1C9E3F6A82D4}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+
+  <!-- Connection Managers -->
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9CF86FE9-5C32-4752-B4FF-1033C94D189A}"
+      DTS:ObjectName="SourceDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Operational;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WarehouseDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A97A2EFE-802B-4521-BD33-ECBD10B5C1B2}"
+      DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Warehouse;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+
+  <!-- Variables -->
+  <DTS:Variables />
+
+  <!-- Executables -->
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load FactCreditDecisions"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task to load loan decisions from operational loans table into fact_credit_decisions"
+      DTS:DTSID="{1A5B8C3D-E7F2-4A69-B4C1-D93E6F7A2B58}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load FactCreditDecisions"
+      DTS:TaskContact="Performs high-performance ETL operations;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <!-- OLE DB Source -->
+            <component
+              refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;7"
+              description="OLE DB Source - loans table"
+              name="OLE DB Source - loans"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowsetName">[dbo].[loans]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[id]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[id]"
+                      name="id" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[client_id]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[client_id]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[client_id]"
+                      name="client_id" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[amount]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[amount]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[amount]"
+                      name="amount" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[status]"
+                      dataType="wstr"
+                      length="50"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[probability_of_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[probability_of_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[probability_of_default]"
+                      name="probability_of_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[loss_given_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[loss_given_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[loss_given_default]"
+                      name="loss_given_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[exposure_at_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[exposure_at_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[exposure_at_default]"
+                      name="exposure_at_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[expected_loss]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[expected_loss]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[expected_loss]"
+                      name="expected_loss" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[client_id]"
+                      dataType="i4"
+                      name="client_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[amount]"
+                      dataType="r8"
+                      name="amount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="50"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[probability_of_default]"
+                      dataType="r8"
+                      name="probability_of_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[loss_given_default]"
+                      dataType="r8"
+                      name="loss_given_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[exposure_at_default]"
+                      dataType="r8"
+                      name="exposure_at_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].ExternalColumns[expected_loss]"
+                      dataType="r8"
+                      name="expected_loss" />
+                  </externalMetadataColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- Derived Column (Transformations) -->
+            <component
+              refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;0"
+              description="Computes duration_months, debt_ratio, loan_to_income, monthly_installment, expected_loss_calc, model_version, and etl_loaded_at"
+              name="Derived Column - Compute Risk Metrics"
+              version="0">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input].Columns[amount]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input].Columns[probability_of_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[probability_of_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input].Columns[loss_given_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[loss_given_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input].Columns[exposure_at_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[exposure_at_default]" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output]"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[duration_months]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[duration_months]"
+                      name="duration_months"
+                      expression="12" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[debt_ratio]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[debt_ratio]"
+                      name="debt_ratio"
+                      expression="[amount] / 12 / 1.0" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[loan_to_income]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[loan_to_income]"
+                      name="loan_to_income"
+                      expression="0.0" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[monthly_installment]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[monthly_installment]"
+                      name="monthly_installment"
+                      expression="[amount] / 12" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[expected_loss_calc]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[expected_loss_calc]"
+                      name="expected_loss_calc"
+                      expression="[probability_of_default] * [loss_given_default] * [exposure_at_default]" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[model_version]"
+                      dataType="wstr"
+                      length="50"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[model_version]"
+                      name="model_version"
+                      expression="&quot;CCMS-scorecard-v1.0&quot;" />
+                    <outputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[etl_loaded_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[etl_loaded_at]"
+                      name="etl_loaded_at"
+                      expression="GETDATE()" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- OLE DB Destination -->
+            <component
+              refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination - fact_credit_decisions"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowsetName">[dbo].[fact_credit_decisions]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WarehouseDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <!-- Source columns passed through -->
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[id]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loan_id]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[id]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[client_id]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[client_id]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[client_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[amount]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[amount]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[decision_status]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[probability_of_default]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[probability_of_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[probability_of_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[loss_given_default]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loss_given_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[loss_given_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[exposure_at_default]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[exposure_at_default]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[exposure_at_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[expected_loss]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output].Columns[expected_loss]" />
+                    <!-- Derived columns -->
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[duration_months]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[duration_months]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[duration_months]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[debt_ratio]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[debt_ratio]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[debt_ratio]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[loan_to_income]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loan_to_income]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[loan_to_income]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[monthly_installment]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[monthly_installment]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[monthly_installment]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[expected_loss_calc]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss_calc]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[expected_loss_calc]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[model_version]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[model_version]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[model_version]" />
+                    <inputColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].Columns[etl_loaded_at]"
+                      cachedDataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[etl_loaded_at]"
+                      lineageId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output].Columns[etl_loaded_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[decision_sk]"
+                      dataType="i4"
+                      name="decision_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loan_id]"
+                      dataType="i4"
+                      name="loan_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[client_id]"
+                      dataType="i4"
+                      name="client_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[amount]"
+                      dataType="r8"
+                      name="amount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[decision_status]"
+                      dataType="wstr"
+                      length="50"
+                      name="decision_status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[probability_of_default]"
+                      dataType="r8"
+                      name="probability_of_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loss_given_default]"
+                      dataType="r8"
+                      name="loss_given_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[exposure_at_default]"
+                      dataType="r8"
+                      name="exposure_at_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss]"
+                      dataType="r8"
+                      name="expected_loss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[duration_months]"
+                      dataType="i4"
+                      name="duration_months" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[debt_ratio]"
+                      dataType="r8"
+                      name="debt_ratio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[loan_to_income]"
+                      dataType="r8"
+                      name="loan_to_income" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[monthly_installment]"
+                      dataType="r8"
+                      name="monthly_installment" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss_calc]"
+                      dataType="r8"
+                      name="expected_loss_calc" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[model_version]"
+                      dataType="wstr"
+                      length="50"
+                      name="model_version" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input].ExternalColumns[etl_loaded_at]"
+                      dataType="dbTimeStamp"
+                      name="etl_loaded_at" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load FactCreditDecisions.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load FactCreditDecisions\OLE DB Source - loans.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load FactCreditDecisions.Paths[Derived Column Output]"
+              endId="Package\DFT - Load FactCreditDecisions\OLE DB Destination - fact_credit_decisions.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load FactCreditDecisions\Derived Column - Compute Risk Metrics.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+</DTS:Executable>

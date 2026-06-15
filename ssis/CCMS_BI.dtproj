@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Development</Configuration>
+    <Name>CCMS_BI</Name>
+    <IMOProjectType>ISPAC</IMOProjectType>
+    <ProjectGuid>{A1B2C3D4-E5F6-4789-ABCD-EF0123456789}</ProjectGuid>
+  </PropertyGroup>
+
+  <!-- SSIS Packages -->
+  <ItemGroup>
+    <ProjectItem>
+      <Name>DimClient_Load.dtsx</Name>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>FactCreditDecisions_Load.dtsx</Name>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>FactCreditRisk_Load.dtsx</Name>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Master_Pipeline.dtsx</Name>
+    </ProjectItem>
+  </ItemGroup>
+
+  <!-- Connection Managers (Project-Level) -->
+  <ItemGroup>
+    <ConnectionManager>
+      <Name>SourceDB.conmgr</Name>
+    </ConnectionManager>
+    <ConnectionManager>
+      <Name>WarehouseDB.conmgr</Name>
+    </ConnectionManager>
+  </ItemGroup>
+
+  <!-- Deployment Info -->
+  <DeploymentInfo>
+    <TargetServerVersion>SQLServer2019</TargetServerVersion>
+    <SourceServerVersion>SQLServer2019</SourceServerVersion>
+    <ProtectionLevel>EncryptSensitiveWithUserKey</ProtectionLevel>
+  </DeploymentInfo>
+
+  <!-- Configurations -->
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <OutputPath>bin</OutputPath>
+      </Options>
+    </Configuration>
+    <Configuration>
+      <Name>Production</Name>
+      <Options>
+        <OutputPath>bin</OutputPath>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

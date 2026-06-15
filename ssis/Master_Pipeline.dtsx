@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2026-06-08"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CCMS-BI"
+  DTS:CreatorName="CCMS"
+  DTS:DTSID="{B3D7A1C9-4F82-4E6A-9C1D-7E5A3F8B02D6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Master_Pipeline"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{C4E8F2D0-5B93-4F7B-AD2E-8F6B4A9C13E7}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+
+  <!-- Connection Managers -->
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D5F9A3E1-6C04-4082-BE3F-9A7C5B0D24F8}"
+      DTS:ObjectName="SourceDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Operational;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WarehouseDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E6A0B4F2-7D15-4193-CF40-AB8D6C1E35A9}"
+      DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Warehouse;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+
+  <!-- Package Variables -->
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F7B1C5A3-8E26-42A4-D051-BC9E7D2F46BA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ETL_StartTime">
+      <DTS:VariableValue
+        DTS:DataType="7"
+        DTS:Expression="GETDATE()">2026-06-08T00:00:00</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+
+  <!-- Package Annotations -->
+  <DTS:Annotations>
+    <DTS:Annotation
+      DTS:CreationName=""
+      DTS:DTSID="{18C2D6B4-9F37-43B5-E162-CD0F8E3A57CB}"
+      DTS:ObjectName="Master Pipeline Info">
+      <DTS:AnnotationText>Master Pipeline - CCMS ETL Orchestrator
+Executes child packages in sequence:
+1. DimClient_Load.dtsx (Dimensions)
+2. FactCreditDecisions_Load.dtsx (Loan Decisions)
+3. FactCreditRisk_Load.dtsx (Risk Classification)
+
+OnPostExecute: Log ETL pipeline completion timestamp.</DTS:AnnotationText>
+    </DTS:Annotation>
+  </DTS:Annotations>
+
+  <!-- Control Flow: Execute Package Tasks -->
+  <DTS:Executables>
+
+    <!-- Task 1: Load Dimensions -->
+    <DTS:Executable
+      DTS:refId="Package\EPT - Load Dimensions"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Executes DimClient_Load.dtsx to load dimension tables"
+      DTS:DTSID="{29D3E7C5-A048-44C6-F273-DE1A9F4B68DC}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - Load Dimensions"
+      DTS:TaskContact="Execute Package Task;Microsoft Corporation;Microsoft SQL Server;(C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>false</UseProjectReference>
+          <PackageName>DimClient_Load.dtsx</PackageName>
+          <ConnectionName />
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Task 2: Load Loan Decisions -->
+    <DTS:Executable
+      DTS:refId="Package\EPT - Load Loan Decisions"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Executes FactCreditDecisions_Load.dtsx to load loan decision facts"
+      DTS:DTSID="{3AE4F8D6-B159-45D7-A384-EF2BAA5C79ED}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - Load Loan Decisions"
+      DTS:TaskContact="Execute Package Task;Microsoft Corporation;Microsoft SQL Server;(C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>false</UseProjectReference>
+          <PackageName>FactCreditDecisions_Load.dtsx</PackageName>
+          <ConnectionName />
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Task 3: Load Risk Classification -->
+    <DTS:Executable
+      DTS:refId="Package\EPT - Load Risk Classification"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Executes FactCreditRisk_Load.dtsx to load risk classification facts"
+      DTS:DTSID="{4BF5A9E7-C26A-46E8-B495-FA3CBB6D8AFE}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - Load Risk Classification"
+      DTS:TaskContact="Execute Package Task;Microsoft Corporation;Microsoft SQL Server;(C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>false</UseProjectReference>
+          <PackageName>FactCreditRisk_Load.dtsx</PackageName>
+          <ConnectionName />
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+  </DTS:Executables>
+
+  <!-- Precedence Constraints: Sequential execution chain -->
+  <DTS:PrecedenceConstraints>
+
+    <!-- Constraint: Load Dimensions -> Load Loan Decisions (on success) -->
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint - Dims to Decisions]"
+      DTS:CreationName=""
+      DTS:DTSID="{5CA6BAF8-D37B-47F9-C5A6-AB4DCC7E9BAF}"
+      DTS:From="Package\EPT - Load Dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint - Dims to Decisions"
+      DTS:To="Package\EPT - Load Loan Decisions"
+      DTS:Value="0" />
+
+    <!-- Constraint: Load Loan Decisions -> Load Risk Classification (on success) -->
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint - Decisions to Risk]"
+      DTS:CreationName=""
+      DTS:DTSID="{6DB7CBB9-E48C-48AA-D6B7-BC5EDD8FACB0}"
+      DTS:From="Package\EPT - Load Loan Decisions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint - Decisions to Risk"
+      DTS:To="Package\EPT - Load Risk Classification"
+      DTS:Value="0" />
+
+  </DTS:PrecedenceConstraints>
+
+  <!-- Event Handlers -->
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPostExecute]"
+      DTS:CreationName="OnPostExecute"
+      DTS:DTSID="{7EC8DCC0-F59D-49BB-E7C8-CD6FEE9ABDC1}"
+      DTS:EventName="OnPostExecute">
+      <DTS:Variables />
+      <DTS:Annotations>
+        <DTS:Annotation
+          DTS:CreationName=""
+          DTS:DTSID="{8FD9EDD1-A6AE-4ACC-F8D9-DE7AFF0BCED2}"
+          DTS:ObjectName="PostExecute Note">
+          <DTS:AnnotationText>OnPostExecute Event Handler
+ETL Pipeline execution completed.
+The ETL_StartTime variable holds the pipeline start timestamp for auditing.
+Add a Script Task or SQL Task here to persist completion logs if needed.</DTS:AnnotationText>
+        </DTS:Annotation>
+      </DTS:Annotations>
+      <DTS:Executables />
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+
+</DTS:Executable>

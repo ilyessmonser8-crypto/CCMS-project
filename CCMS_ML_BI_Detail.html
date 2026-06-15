@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CCMS — ML & BI Detailed Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.75; font-size: 15px; }
+
+    /* Cover */
+    .cover {
+      background: linear-gradient(135deg, #0d1b2a 0%, #003d99 55%, #1d4ed8 100%);
+      color: white; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 60px 40px; page-break-after: always;
+    }
+    .cover-icon { font-size: 5rem; margin-bottom: 20px; }
+    .cover-title { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .cover-sub { font-size: 1.15rem; opacity: 0.82; margin-bottom: 36px; font-weight: 300; }
+    .cover-div { width: 70px; height: 3px; background: rgba(255,255,255,0.35); margin: 0 auto 36px; border-radius: 2px; }
+    .cover-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 5px 18px; font-size: 0.83rem; }
+
+    /* Layout */
+    .content { max-width: 920px; margin: 0 auto; padding: 60px 40px; }
+
+    /* Part header */
+    .part-header {
+      background: linear-gradient(135deg, #0d1b2a, #003d99);
+      color: white; border-radius: 14px; padding: 32px 36px; margin: 56px 0 32px;
+      page-break-before: always;
+    }
+    .part-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 6px; }
+    .part-title { font-size: 2rem; font-weight: 800; }
+    .part-sub { opacity: 0.78; margin-top: 8px; font-size: 0.97rem; }
+
+    /* Section headers */
+    .sh { display: flex; align-items: center; gap: 13px; margin: 44px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+    .sh-num { background: #003d99; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    .sh-title { font-size: 1.35rem; font-weight: 700; color: #0f172a; }
+
+    h3 { font-size: 1.05rem; font-weight: 700; color: #1e3a5f; margin: 26px 0 10px; }
+    h4 { font-size: 0.88rem; font-weight: 700; color: #475569; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+    p { margin-bottom: 13px; color: #334155; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 5px; color: #334155; }
+    strong { color: #0f172a; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 0.89rem; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+    thead { background: #1e3a5f; color: white; }
+    thead th { padding: 10px 15px; text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:nth-child(even) { background: #f1f5f9; }
+    tbody tr:nth-child(odd) { background: #fff; }
+    tbody td { padding: 9px 15px; color: #1e293b; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Code */
+    pre { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 20px 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.7; overflow-x: auto; margin: 14px 0 22px; }
+    pre .c { color: #64748b; }
+    pre .k { color: #93c5fd; }
+    pre .s { color: #86efac; }
+    pre .n { color: #fcd34d; }
+    pre .v { color: #f9a8d4; }
+    code { font-family: 'JetBrains Mono', monospace; background: #e8edf5; color: #003d99; padding: 2px 7px; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    /* Info boxes */
+    .info { background: #eff6ff; border-left: 4px solid #003d99; border-radius: 6px; padding: 13px 17px; margin: 14px 0; font-size: 0.92rem; color: #1e3a5f; }
+    .warn { background: #fffbeb; border-left: 4px solid #d97706; border-radius: 6px; padding: 13px 17px; margin: 14px 0; font-size: 0.92rem; color: #92400e; }
+    .success { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 6px; padding: 13px 17px; margin: 14px 0; font-size: 0.92rem; color: #14532d; }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 13px; margin: 14px 0 22px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px 17px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card-lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 4px; }
+    .card-val { font-size: 1.3rem; font-weight: 700; }
+    .card-desc { font-size: 0.79rem; color: #94a3b8; margin-top: 3px; }
+    .blue { color: #003d99; }
+    .green { color: #15803d; }
+    .red { color: #dc2626; }
+    .orange { color: #d97706; }
+    .purple { color: #7c3aed; }
+
+    /* CRISP-DM phases */
+    .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .phase { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px 16px; }
+    .phase-num { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+    .phase-title { font-weight: 700; color: #0f172a; font-size: 0.92rem; margin: 3px 0 5px; }
+    .phase-desc { font-size: 0.82rem; color: #64748b; line-height: 1.5; }
+
+    /* Pipeline diagram */
+    .pipeline { background: #0f172a; border-radius: 10px; padding: 24px 28px; margin: 16px 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.79rem; line-height: 2.0; color: #94a3b8; }
+    .pipeline .arrow { color: #60a5fa; }
+    .pipeline .box { color: #fcd34d; }
+    .pipeline .out { color: #86efac; }
+    .pipeline .note { color: #f9a8d4; }
+
+    /* Badge */
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.77rem; font-weight: 600; }
+    .b-blue { background: #dbeafe; color: #1d4ed8; }
+    .b-green { background: #dcfce7; color: #15803d; }
+    .b-orange { background: #fef3c7; color: #b45309; }
+    .b-red { background: #fee2e2; color: #b91c1c; }
+    .b-purple { background: #ede9fe; color: #6d28d9; }
+    .b-gray { background: #f3f4f6; color: #4b5563; }
+
+    /* Tab mockup */
+    .tab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 24px; }
+    .tab-card { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px 17px; }
+    .tab-num { font-size: 0.7rem; font-weight: 700; color: #003d99; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tab-title { font-weight: 700; color: #0f172a; font-size: 0.92rem; margin: 3px 0 5px; }
+    .tab-desc { font-size: 0.82rem; color: #64748b; line-height: 1.5; }
+
+    /* Chart description boxes */
+    .chart-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 17px; margin: 10px 0; }
+    .chart-title { font-weight: 700; font-size: 0.88rem; color: #0f172a; margin-bottom: 5px; }
+    .chart-desc { font-size: 0.84rem; color: #475569; line-height: 1.55; }
+
+    /* Formula box */
+    .formula { background: #1e3a5f; color: #f1f5f9; border-radius: 10px; padding: 18px 22px; margin: 14px 0 22px; font-family: 'JetBrains Mono', monospace; font-size: 0.87rem; line-height: 2; text-align: center; }
+    .formula .eq { color: #fcd34d; font-size: 1rem; }
+    .formula .sub { color: #86efac; font-size: 0.78rem; display: block; margin-top: 4px; }
+
+    /* Print */
+    @media print {
+      .cover { min-height: auto; padding: 80px 60px; }
+      .content { padding: 40px; }
+      pre { font-size: 0.73rem; }
+      .part-header { page-break-before: always; }
+      body { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover">
+  <div class="cover-icon">🤖</div>
+  <div class="cover-title">CCMS — Atijari Bank</div>
+  <div class="cover-sub">Machine Learning Engine &amp; BI Dashboard<br>Detailed Technical Documentation</div>
+  <div class="cover-div"></div>
+  <div style="color:rgba(255,255,255,0.7); font-size:0.88rem; line-height:2">
+    CRISP-DM v3.0 &nbsp;·&nbsp; PD / LGD / EAD / EL &nbsp;·&nbsp; AUC = 0.9415<br>
+    Basel II CCF &nbsp;·&nbsp; IFRS 9 Staging &nbsp;·&nbsp; 6-Tab BI Dashboard
+  </div>
+  <div class="cover-pills">
+    <div class="pill">FastAPI Backend</div>
+    <div class="pill">scikit-learn</div>
+    <div class="pill">Streamlit UI</div>
+    <div class="pill">Plotly Charts</div>
+    <div class="pill">Tunisia / TND</div>
+  </div>
+</div>
+
+<!-- ═══════════════ BODY ═══════════════ -->
+<div class="content">
+
+<!-- ══════════════════════════════════════
+     PART 1 — MACHINE LEARNING
+══════════════════════════════════════ -->
+<div class="part-header">
+  <div class="part-label">Part 1 of 2</div>
+  <div class="part-title">🤖 Machine Learning Engine</div>
+  <div class="part-sub">CRISP-DM credit risk model — PD, LGD, EAD, Expected Loss</div>
+</div>
+
+<!-- 1. Overview -->
+<div class="sh"><div class="sh-num">1</div><div class="sh-title">Overview &amp; Purpose</div></div>
+
+<p>
+  The ML engine is the brain of the credit decision system. Every time an agent requests a
+  loan decision for a client, this engine is called to produce four risk metrics that together
+  determine whether the loan should be <strong>Approved</strong>, <strong>Rejected</strong>, or
+  flagged as <strong>Pending</strong> for manual review.
+</p>
+
+<div class="cards">
+  <div class="card"><div class="card-lbl">PD</div><div class="card-val red">0–100%</div><div class="card-desc">Probability of Default — will the client fail to repay?</div></div>
+  <div class="card"><div class="card-lbl">LGD</div><div class="card-val orange">25–75%</div><div class="card-desc">Loss Given Default — what fraction of the loan is lost?</div></div>
+  <div class="card"><div class="card-lbl">EAD</div><div class="card-val purple">TND</div><div class="card-desc">Exposure at Default — total amount at risk if default occurs</div></div>
+  <div class="card"><div class="card-lbl">EL</div><div class="card-val blue">PD × LGD × EAD</div><div class="card-desc">Expected Loss — the actual money the bank puts at risk</div></div>
+</div>
+
+<div class="formula">
+  <div class="eq">EL = PD × LGD × EAD</div>
+  <span class="sub">Example: PD=12%, LGD=40%, EAD=50,000 TND → EL = 0.12 × 0.40 × 50,000 = 2,400 TND</span>
+</div>
+
+<p>
+  These metrics align with the <strong>Basel II Capital Accord</strong> for retail credit risk,
+  and the IFRS 9 staging classification is derived directly from the PD value.
+</p>
+
+<!-- 2. CRISP-DM -->
+<div class="sh"><div class="sh-num">2</div><div class="sh-title">CRISP-DM Methodology (6 Phases)</div></div>
+
+<p>
+  The model follows the <strong>CRISP-DM</strong> (Cross-Industry Standard Process for Data Mining)
+  framework — the industry-standard methodology for building and deploying ML models.
+  Version 3.0 of the training pipeline implements all 6 phases.
+</p>
+
+<div class="phases">
+  <div class="phase">
+    <div class="phase-num">Phase 1</div>
+    <div class="phase-title">Business Understanding</div>
+    <div class="phase-desc">Define the objective, success criteria, decision thresholds, and the business cost of errors (false approvals vs. false rejections)</div>
+  </div>
+  <div class="phase">
+    <div class="phase-num">Phase 2</div>
+    <div class="phase-title">Data Understanding</div>
+    <div class="phase-desc">Exploratory analysis of the portfolio: default rate, credit score distribution, income distribution, default rate by employment type</div>
+  </div>
+  <div class="phase">
+    <div class="phase-num">Phase 3</div>
+    <div class="phase-title">Data Preparation</div>
+    <div class="phase-desc">Generate or load training data, engineer derived features (debt_ratio, loan_to_income, balance_coverage), create PD and LGD labels</div>
+  </div>
+  <div class="phase">
+    <div class="phase-num">Phase 4</div>
+    <div class="phase-title">Modelling</div>
+    <div class="phase-desc">Compare 3 candidate models (LR, GBM, RF) using 5-fold cross-validation. Select the best by AUC. Optimise decision threshold by business cost</div>
+  </div>
+  <div class="phase">
+    <div class="phase-num">Phase 5</div>
+    <div class="phase-title">Evaluation</div>
+    <div class="phase-desc">Measure AUC, accuracy, precision, recall, F1, confusion matrix. Calculate LGD MAE. Compute business cost (FN × 0.45 + FP × 0.12)</div>
+  </div>
+  <div class="phase">
+    <div class="phase-num">Phase 6</div>
+    <div class="phase-title">Deployment</div>
+    <div class="phase-desc">Save a .joblib artifact containing both models, all metadata, the decision threshold, and training metrics. API loads it on startup</div>
+  </div>
+</div>
+
+<!-- 3. Data -->
+<div class="sh"><div class="sh-num">3</div><div class="sh-title">Training Data — Synthetic Portfolio</div></div>
+
+<p>
+  Because the bank does not have a labelled historical dataset of defaults
+  (a common constraint for new banking systems), the model is trained on a
+  <strong>synthetic portfolio of 8,000 loan records</strong>. The synthetic data is carefully
+  designed to be realistic and economically grounded.
+</p>
+
+<h3>How the Synthetic Data is Generated</h3>
+<p>Each record is built by sampling realistic client profiles and then computing
+whether a default would occur based on economic coefficients — not the scoring model
+itself (to avoid circular training):</p>
+
+<table>
+  <thead><tr><th>Variable</th><th>Distribution</th><th>Rationale</th></tr></thead>
+  <tbody>
+    <tr><td>Income</td><td>Log-normal (μ=8.75, σ=0.50)</td><td>Income is right-skewed in all retail populations</td></tr>
+    <tr><td>Loan amount</td><td>Log-normal (μ=10.40, σ=0.60)</td><td>Loan sizes also right-skewed — most small, few large</td></tr>
+    <tr><td>Credit score</td><td>Normal (μ=640, σ=110), clamped 300–850</td><td>Reflects a typical retail banking score distribution</td></tr>
+    <tr><td>Employment</td><td>Employed 52%, Self-Employed 20%, Retired 11%, Student 10%, Unemployed 7%</td><td>Calibrated to MENA retail banking demographics</td></tr>
+    <tr><td>Account balance</td><td>Log-normal minus offset, floored at 0</td><td>Many clients have low/zero savings</td></tr>
+  </tbody>
+</table>
+
+<h3>Ground-Truth PD (Non-Circular)</h3>
+<p>
+  The true default probability for each record is computed using
+  <strong>independent economic coefficients</strong> — completely separate from the
+  scorecard model. This is critical: if the training labels were derived from the
+  scorecard, the ML model would just learn to copy the scorecard and add no value.
+</p>
+
+<pre><code><span class="c"># Logistic formula for ground-truth PD</span>
+z = (
+    -2.80                                     <span class="c"># intercept → ~6% base default rate</span>
+    + 3.50 × max(0, debt_ratio - 0.25)       <span class="c"># strong: high monthly payment → default</span>
+    - 0.012 × max(0, credit_score - 500)     <span class="c"># credit history quality</span>
+    + emp_effect                              <span class="c"># Unemployed +1.60, Employed -0.50</span>
+    + 0.20 × max(0, loan_to_income - 2.0)    <span class="c"># over-leverage</span>
+    - 0.80 × min(balance_coverage, 1.5)      <span class="c"># savings buffer reduces default risk</span>
+)
+true_pd = sigmoid(z)   <span class="c"># converts to 0–1 probability</span>
+
+<span class="c"># Then: default_observed = Bernoulli(true_pd)   ← realistic sampling noise</span></code></pre>
+
+<h3>Employment Effect on Default Rate</h3>
+<table>
+  <thead><tr><th>Employment Status</th><th>Coefficient</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td>Unemployed</td><td>+1.60</td><td>Highest default risk — no stable income</td></tr>
+    <tr><td>Student</td><td>+1.00</td><td>High risk — irregular or no income</td></tr>
+    <tr><td>Self-Employed</td><td>+0.30</td><td>Slightly elevated — income volatility</td></tr>
+    <tr><td>Retired</td><td>-0.20</td><td>Slightly lower — stable pension income</td></tr>
+    <tr><td>Employed</td><td>-0.50</td><td>Lowest risk — regular salary</td></tr>
+  </tbody>
+</table>
+
+<h3>Ground-Truth LGD</h3>
+<p>
+  The loss fraction if a client defaults is computed from collateral and recovery literature
+  for <strong>unsecured MENA retail loans</strong> (no collateral, recovery is difficult):
+</p>
+<table>
+  <thead><tr><th>Condition</th><th>Adjustment</th></tr></thead>
+  <tbody>
+    <tr><td>Base LGD</td><td>45% (industry standard for unsecured retail)</td></tr>
+    <tr><td>Good balance coverage (≥ 50%)</td><td>-8% (savings can offset loss)</td></tr>
+    <tr><td>Poor balance coverage (&lt; 10%)</td><td>+8% (no savings buffer)</td></tr>
+    <tr><td>Credit score ≥ 750</td><td>-5% (historically reliable repayer)</td></tr>
+    <tr><td>Credit score &lt; 550</td><td>+6% (higher recovery difficulty)</td></tr>
+    <tr><td>Unemployed</td><td>+5% (no income for recovery)</td></tr>
+    <tr><td>Final range</td><td>Clamped to Basel II floor/cap: 25%–75%</td></tr>
+  </tbody>
+</table>
+
+<div class="info">
+  <strong>Can the model be retrained on real data?</strong> Yes. Run
+  <code>python train_ml_model.py --client-file clients.xlsx</code>
+  to augment with real client profiles. The script generates 25 loan scenarios per client,
+  computes ground-truth labels using the same economic function, and retrains all models.
+  The API auto-detects the new artifact on next startup.
+</div>
+
+<!-- 4. Feature Engineering -->
+<div class="sh"><div class="sh-num">4</div><div class="sh-title">Feature Engineering — 8 Input Variables</div></div>
+
+<p>
+  Three of the eight features are <strong>derived</strong> (computed from raw inputs at
+  inference time). This means the model only needs data already in the client profile
+  and the loan request — no external data sources required.
+</p>
+
+<table>
+  <thead><tr><th>Feature</th><th>Type</th><th>Formula / Source</th><th>What it captures</th></tr></thead>
+  <tbody>
+    <tr><td><code>income</code></td><td>Raw</td><td>Client profile (TND/month)</td><td>Repayment capacity base</td></tr>
+    <tr><td><code>amount</code></td><td>Raw</td><td>Loan request (TND)</td><td>Size of obligation being taken on</td></tr>
+    <tr><td><code>credit_score</code></td><td>Raw</td><td>Client profile (0–850)</td><td>Historical repayment reliability</td></tr>
+    <tr><td><code>employment_status</code></td><td>Raw (categorical)</td><td>Client profile</td><td>Income stability</td></tr>
+    <tr><td><code>account_balance</code></td><td>Raw</td><td>Client profile (TND)</td><td>Available savings buffer</td></tr>
+    <tr><td><code>debt_ratio</code></td><td><span class="badge b-purple">Derived</span></td><td>(amount ÷ 12) ÷ income</td><td>Monthly payment burden relative to income — the strongest default predictor</td></tr>
+    <tr><td><code>loan_to_income</code></td><td><span class="badge b-purple">Derived</span></td><td>amount ÷ income</td><td>Total loan size relative to annual income — leverage indicator</td></tr>
+    <tr><td><code>balance_coverage</code></td><td><span class="badge b-purple">Derived</span></td><td>account_balance ÷ amount</td><td>How much of the loan the client could cover with savings</td></tr>
+  </tbody>
+</table>
+
+<h3>Preprocessing Pipeline</h3>
+<p>Applied to all features before they enter any model:</p>
+<ul>
+  <li><strong>Numeric features</strong> (7 variables): StandardScaler — zero-mean, unit-variance normalization. Essential for Logistic Regression to converge correctly.</li>
+  <li><strong>Categorical feature</strong> (<code>employment_status</code>): OneHotEncoder — converts to binary indicator columns (one per employment category). <code>handle_unknown="ignore"</code> means unseen labels at inference time are safely ignored rather than causing an error.</li>
+</ul>
+
+<!-- 5. Model Selection -->
+<div class="sh"><div class="sh-num">5</div><div class="sh-title">Model Selection — Phase 4 Candidate Comparison</div></div>
+
+<p>
+  Three model families are trained and compared using <strong>5-fold stratified cross-validation</strong>.
+  "Stratified" means each fold has the same proportion of defaults as the full dataset
+  — critical because defaults are a minority class (typically 10–20%).
+</p>
+
+<table>
+  <thead><tr><th>Candidate</th><th>Algorithm</th><th>Key hyperparameters</th><th>Strength</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="badge b-blue">Logistic Regression</span></td>
+      <td>Linear classifier with sigmoid output</td>
+      <td>C=0.5 (regularization), class_weight="balanced", max_iter=1000</td>
+      <td>Interpretable, fast, produces well-calibrated probabilities. <strong>class_weight="balanced"</strong> corrects for the fact that defaults are rare.</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-orange">Gradient Boosting</span></td>
+      <td>Sequential ensemble of decision trees</td>
+      <td>300 trees, learning_rate=0.04, max_depth=4, subsample=0.8</td>
+      <td>Captures non-linear interactions between features. Slower to train.</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-green">Random Forest</span></td>
+      <td>Parallel ensemble of decision trees</td>
+      <td>300 trees, max_depth=6, min_samples_leaf=20</td>
+      <td>Robust to outliers, fast to train. Less accurate on imbalanced problems.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  The model with the <strong>highest mean CV-AUC</strong> across 5 folds is selected
+  and retrained on the full training set. In practice on this dataset,
+  <strong>Logistic Regression</strong> wins because the PD surface is approximately linear
+  in the engineered feature space.
+</p>
+
+<div class="success">
+  <strong>Why AUC as the selection metric?</strong> AUC (Area Under the ROC Curve) measures
+  how well the model separates defaulters from non-defaulters across <em>all possible thresholds</em>.
+  Unlike accuracy, it is not fooled by class imbalance. An AUC of 0.50 means the model is
+  random; 1.00 means perfect separation. The achieved AUC on this dataset is <strong>0.9415</strong>.
+</div>
+
+<!-- 6. Threshold Optimisation -->
+<div class="sh"><div class="sh-num">6</div><div class="sh-title">Decision Threshold — Business Cost Optimisation</div></div>
+
+<p>
+  A standard classifier outputs a probability (e.g., PD = 0.34). A threshold converts
+  this into a binary decision: "Approve if PD &lt; threshold, else Reject."
+  The default threshold is 0.50, but <strong>this is almost never optimal for banking</strong>.
+</p>
+
+<h3>Why the Threshold Matters</h3>
+<table>
+  <thead><tr><th>Error Type</th><th>What happened</th><th>Business cost</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>False Negative</strong><br><span class="badge b-red">Dangerous</span></td>
+      <td>Model predicted "No Default" but client actually defaulted. The bank approved a bad loan.</td>
+      <td><strong>0.45</strong> (≈ average LGD for unsecured retail — the bank loses ~45% of the loan amount)</td>
+    </tr>
+    <tr>
+      <td><strong>False Positive</strong><br><span class="badge b-orange">Costly</span></td>
+      <td>Model predicted "Default" but client would have repaid. The bank rejected a good client.</td>
+      <td><strong>0.12</strong> (≈ lost interest margin on a performing loan)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Because approving a bad loan (FN) costs <strong>3.75×</strong> more than rejecting
+  a good client (FP), the optimal threshold should be <strong>lower than 0.50</strong>
+  — casting a wider rejection net. The algorithm searches thresholds from 0.15 to 0.60
+  in 0.01 steps and picks the one that minimises:
+</p>
+
+<div class="formula">
+  <div class="eq">Business Cost = (FN × 0.45) + (FP × 0.12)</div>
+  <span class="sub">Minimised over the validation set → optimal threshold typically lands around 0.28–0.32</span>
+</div>
+
+<p>
+  The optimal threshold is stored in the artifact and used at inference time.
+  The system uses <strong>0.30 as the default</strong> if the artifact predates this feature.
+</p>
+
+<!-- 7. LGD Model -->
+<div class="sh"><div class="sh-num">7</div><div class="sh-title">LGD Model — Gradient Boosting Regressor</div></div>
+
+<p>
+  While PD is a classification problem (will the client default: yes/no?), LGD is a
+  <strong>regression problem</strong>: given that a default occurred, what fraction of
+  the loan will be lost?
+</p>
+
+<table>
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Algorithm</td><td>GradientBoostingRegressor</td></tr>
+    <tr><td>Hyperparameters</td><td>200 trees, learning_rate=0.04, max_depth=3, subsample=0.8</td></tr>
+    <tr><td>Target variable</td><td>lgd_observed (continuous, range 0.25–0.75)</td></tr>
+    <tr><td>Preprocessing</td><td>Same StandardScaler + OneHotEncoder pipeline as PD model</td></tr>
+    <tr><td>Evaluation metric</td><td>MAE (Mean Absolute Error) — target ≤ 0.06</td></tr>
+    <tr><td>Output clamped to</td><td>[0.25, 0.75] — Basel II floor and cap</td></tr>
+  </tbody>
+</table>
+
+<div class="info">
+  The LGD model uses the same 8 features as the PD model — it shares the preprocessing
+  pipeline. Lower credit scores and lower account balance coverage predict higher loss fractions.
+</div>
+
+<!-- 8. EAD -->
+<div class="sh"><div class="sh-num">8</div><div class="sh-title">EAD — Basel II CCF Formula (No Regression Model)</div></div>
+
+<p>
+  The Exposure at Default represents the total amount the bank is exposed to at the
+  moment of default. A regression model was initially built for this, but it showed
+  ~50% relative error on this dataset — too unreliable for a financial metric.
+</p>
+<p>
+  It was replaced with the <strong>Basel II Credit Conversion Factor (CCF)</strong> formula,
+  which is more reliable, interpretable, and consistent with regulatory standards for
+  retail unsecured exposures:
+</p>
+
+<table>
+  <thead><tr><th>PD Band</th><th>Risk Level</th><th>CCF Multiplier</th><th>Interpretation</th></tr></thead>
+  <tbody>
+    <tr><td>PD &lt; 30%</td><td><span class="badge b-green">Low</span></td><td>1.00×</td><td>EAD = exact requested amount. Low risk of additional drawdown.</td></tr>
+    <tr><td>30% ≤ PD &lt; 60%</td><td><span class="badge b-orange">Medium</span></td><td>1.05×</td><td>EAD = amount + 5% buffer. Moderate risk of further utilisation.</td></tr>
+    <tr><td>PD ≥ 60%</td><td><span class="badge b-red">High</span></td><td>1.10×</td><td>EAD = amount + 10% buffer. High risk of drawing more before default.</td></tr>
+  </tbody>
+</table>
+
+<div class="formula">
+  <div class="eq">EAD = Loan Amount × CCF</div>
+  <span class="sub">Example: 50,000 TND loan, PD=40% → CCF=1.05 → EAD = 52,500 TND</span>
+</div>
+
+<!-- 9. Hard-Stop Decision Rules -->
+<div class="sh"><div class="sh-num">9</div><div class="sh-title">Hard-Stop Decision Rules</div></div>
+
+<p>
+  The ML model output is always subject to hard business rules that override the probability
+  output. This prevents the model from producing contradictory decisions (e.g., "Approved"
+  for a client with 4 red flags).
+</p>
+
+<div class="pipeline">
+<span class="box">ML Output: PD = 0.42, LGD = 0.45, EAD = 52,500 TND</span>
+                    <span class="arrow">↓</span>
+<span class="note">HARD REJECT CHECK</span>
+debt_ratio &gt; 40%   <span class="arrow">→</span>  <span class="box">Rejected</span>   (monthly payment overwhelms income)
+credit_score &lt; 550 <span class="arrow">→</span>  <span class="box">Rejected</span>   (historically very unreliable repayer)
+loan_to_income &gt; 10× <span class="arrow">→</span> <span class="box">Rejected</span>  (loan is 10× annual income — extreme over-leverage)
+PD &gt; 55%           <span class="arrow">→</span>  <span class="box">Rejected</span>   (model itself says &gt;55% chance of default)
+                    <span class="arrow">↓  (if no hard reject triggered)</span>
+<span class="note">APPROVAL CHECK</span>
+PD &lt; threshold AND debt_ratio ≤ 35% AND score ≥ 700  <span class="arrow">→</span>  <span class="out">Approved</span>
+PD &lt; threshold (default 0.30)                        <span class="arrow">→</span>  <span class="out">Approved</span>
+                    <span class="arrow">↓  (otherwise)</span>
+PD &lt; 60%           <span class="arrow">→</span>  <span class="box">Pending</span>    (moderate risk — needs human review)
+PD ≥ 60%           <span class="arrow">→</span>  <span class="box">Rejected</span>
+</div>
+
+<!-- 10. Evaluation Results -->
+<div class="sh"><div class="sh-num">10</div><div class="sh-title">Model Evaluation Results (Phase 5)</div></div>
+
+<div class="cards">
+  <div class="card"><div class="card-lbl">PD AUC</div><div class="card-val green">0.9415</div><div class="card-desc">Target was ≥ 0.75. Excellent discrimination.</div></div>
+  <div class="card"><div class="card-lbl">LGD MAE</div><div class="card-val blue">≤ 0.06</div><div class="card-desc">Mean Absolute Error on loss fraction. Target met.</div></div>
+  <div class="card"><div class="card-lbl">Training rows</div><div class="card-val blue">6,400</div><div class="card-desc">80% of 8,000 synthetic records</div></div>
+  <div class="card"><div class="card-lbl">Test rows</div><div class="card-val blue">1,600</div><div class="card-desc">20% held-out test set</div></div>
+</div>
+
+<h3>What the Confusion Matrix Tells Us</h3>
+<table>
+  <thead><tr><th></th><th>Predicted: No Default</th><th>Predicted: Default</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Actual: No Default</strong></td><td>✅ True Negative (TN) — correctly approved clients</td><td>False Positive (FP) — good clients wrongly rejected</td></tr>
+    <tr><td><strong>Actual: Default</strong></td><td>⚠️ False Negative (FN) — <strong>most dangerous</strong>: bad loan approved</td><td>✅ True Positive (TP) — correctly caught defaulters</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <strong>The threshold optimisation targets False Negatives specifically</strong> — approving
+  a client who then defaults costs the bank ~45% of the loan amount. The system is deliberately
+  conservative: it would rather reject a few good clients than approve a bad one.
+</div>
+
+<!-- 11. IFRS 9 -->
+<div class="sh"><div class="sh-num">11</div><div class="sh-title">IFRS 9 Staging</div></div>
+
+<p>
+  Every loan in the system receives an <strong>IFRS 9 stage classification</strong> derived
+  from its PD. IFRS 9 is the international accounting standard for financial instruments
+  that determines how much the bank must provision (set aside as a loss reserve) for each loan.
+</p>
+
+<table>
+  <thead><tr><th>Stage</th><th>PD Range</th><th>Meaning</th><th>Provisioning</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="badge b-green">Stage 1</span></td>
+      <td>PD &lt; 5%</td>
+      <td>Performing loan — no significant increase in credit risk since origination</td>
+      <td>12-month Expected Credit Loss (ECL)</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-orange">Stage 2</span></td>
+      <td>5% ≤ PD &lt; 30%</td>
+      <td>Underperforming — significant increase in credit risk detected</td>
+      <td>Lifetime ECL (full remaining loan period)</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-red">Stage 3</span></td>
+      <td>PD ≥ 30%</td>
+      <td>Credit-impaired — evidence of default or near-default</td>
+      <td>Lifetime ECL with credit-adjusted interest</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 12. Deployment -->
+<div class="sh"><div class="sh-num">12</div><div class="sh-title">Model Artifact &amp; Deployment (Phase 6)</div></div>
+
+<p>
+  The trained models are saved to a single <code>.joblib</code> file:
+  <code>backend/ml_models/credit_risk_model.joblib</code>. This artifact contains everything
+  needed to make predictions — no retraining is required to restart the API.
+</p>
+
+<table>
+  <thead><tr><th>Key in artifact</th><th>Content</th></tr></thead>
+  <tbody>
+    <tr><td><code>model_version</code></td><td>"CCMS-PD-LGD-EAD-ML-v3.0"</td></tr>
+    <tr><td><code>pd_model</code></td><td>The trained Logistic Regression Pipeline (preprocessor + classifier)</td></tr>
+    <tr><td><code>lgd_model</code></td><td>The trained GBR Pipeline (preprocessor + regressor)</td></tr>
+    <tr><td><code>feature_columns</code></td><td>List of the 8 feature names — used to validate at load time</td></tr>
+    <tr><td><code>decision_threshold</code></td><td>The business-cost-optimised threshold (e.g., 0.30)</td></tr>
+    <tr><td><code>metrics</code></td><td>All evaluation metrics (AUC, MAE, confusion matrix, business cost)</td></tr>
+    <tr><td><code>business_thresholds</code></td><td>The hard-stop values (debt ratio max, credit score min, etc.)</td></tr>
+    <tr><td><code>trained_at</code></td><td>UTC timestamp of when this artifact was produced</td></tr>
+    <tr><td><code>data_source</code></td><td>"synthetic" or path to Excel file used for training</td></tr>
+  </tbody>
+</table>
+
+<h3>Dual-Mode Fallback</h3>
+<p>
+  At startup, <code>scoring.py</code> checks whether the artifact file exists. If it does,
+  the ML model is used. If not, the system falls back to the interpretable <strong>scorecard</strong>
+  — a transparent points-based model that uses the same features and produces the same
+  PD/LGD/EAD/EL output structure. The frontend never notices the difference.
+</p>
+
+<div class="pipeline">
+<span class="note">API receives: client_id + loan_amount</span>
+                 <span class="arrow">↓</span>
+  Load client from DB → compute 8 features
+                 <span class="arrow">↓</span>
+  <span class="box">credit_risk_model.joblib exists?</span>
+        <span class="arrow">YES ↓</span>                  <span class="arrow">NO ↓</span>
+  <span class="out">ML mode</span>                    <span class="box">Scorecard fallback</span>
+  pd_model.predict_proba()    points-based formula
+  lgd_model.predict()         (always available)
+        <span class="arrow">↓</span>                        <span class="arrow">↓</span>
+             <span class="out">PD, LGD → CCF → EAD → EL → Decision</span>
+</div>
+
+<h3>How to Retrain</h3>
+<pre><code><span class="c"># Default: 8,000-row synthetic portfolio</span>
+python train_ml_model.py
+
+<span class="c"># With real client data from Excel</span>
+python train_ml_model.py --client-file clients.xlsx
+
+<span class="c"># Custom portfolio size and random seed</span>
+python train_ml_model.py --rows 12000 --seed 7
+
+<span class="c"># The artifact is auto-saved to ml_models/credit_risk_model.joblib</span>
+<span class="c"># The API picks it up on next restart (or via /model/info/ hot-path)</span></code></pre>
+
+
+<!-- ══════════════════════════════════════
+     PART 2 — BI DASHBOARD
+══════════════════════════════════════ -->
+<div class="part-header">
+  <div class="part-label">Part 2 of 2</div>
+  <div class="part-title">📊 BI Dashboard</div>
+  <div class="part-sub">6-tab interactive analytics — mass scoring, risk visualisation, portfolio insight</div>
+</div>
+
+<!-- 1. Purpose -->
+<div class="sh"><div class="sh-num">1</div><div class="sh-title">Purpose &amp; Entry Point</div></div>
+
+<p>
+  The BI Dashboard (Business Intelligence Dashboard) allows managers and agents to get a
+  <strong>portfolio-wide view</strong> of credit risk. Instead of looking at one client at a time,
+  the user can simulate a loan amount and instantly see how <em>all clients in the database</em>
+  would score — without saving any decisions.
+</p>
+
+<p>There are two ways to reach the BI Dashboard:</p>
+<ul>
+  <li><strong>Direct navigation</strong>: Click "📊 BI &amp; Analyse de masse" in the sidebar</li>
+  <li><strong>From the home page</strong>: Run the mass analysis widget on the Tableau de bord page → click "Ouvrir le BI Dashboard complet" — this pre-loads the results into the BI page so they appear immediately without re-running</li>
+</ul>
+
+<!-- 2. Mass Analysis Engine -->
+<div class="sh"><div class="sh-num">2</div><div class="sh-title">Mass Analysis Engine</div></div>
+
+<p>
+  The BI Dashboard is powered by the <strong>mass analysis endpoint</strong>:
+  <code>GET /clients/mass_analysis/?amount=50000</code>
+</p>
+
+<p>
+  When triggered, the backend loops through every client in the database and runs the
+  full scoring model (PD, LGD, EAD, EL) for the given simulated loan amount.
+  <strong>Nothing is saved to the database</strong> — this is a pure simulation.
+</p>
+
+<div class="pipeline">
+User selects amount (e.g., 50,000 TND) → clicks "Lancer l'analyse"
+                        <span class="arrow">↓</span>
+Frontend: <span class="out">GET /clients/mass_analysis/?amount=50000</span>
+                        <span class="arrow">↓</span>
+Backend: loads ALL clients from DB
+         for each client:
+           compute 8 features (income, balance, credit_score, employment, ...)
+           <span class="arrow">→</span> calculate_credit_risk(income, amount, credit_score, ...)
+           <span class="arrow">→</span> { PD, LGD, EAD, EL, recommendation }
+                        <span class="arrow">↓</span>
+Returns JSON: { total_clients, summary: {Approved, Pending, Rejected}, results: [...] }
+                        <span class="arrow">↓</span>
+Frontend renders: 6 KPI cards + 6 interactive chart tabs
+</div>
+
+<h3>KPI Bar (Always Visible)</h3>
+<p>Six summary metrics displayed above the tabs, updated on every analysis run:</p>
+<table>
+  <thead><tr><th>Metric</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>👥 Clients</td><td>Total number of clients analysed</td></tr>
+    <tr><td>✅ Approuvés</td><td>Count of clients who would be approved for the simulated amount</td></tr>
+    <tr><td>⏳ En attente</td><td>Count of borderline cases needing manual review</td></tr>
+    <tr><td>❌ Refusés</td><td>Count of clients who would be rejected</td></tr>
+    <tr><td>📈 Taux approbation</td><td>Approval rate as a percentage (Approved ÷ Total × 100)</td></tr>
+    <tr><td>⚠️ Perte attendue tot.</td><td>Sum of Expected Loss across ALL clients (in TND)</td></tr>
+  </tbody>
+</table>
+
+<!-- 3. 6 Tabs -->
+<div class="sh"><div class="sh-num">3</div><div class="sh-title">The 6 Analytics Tabs</div></div>
+
+<div class="tab-grid">
+  <div class="tab-card"><div class="tab-num">Tab 1</div><div class="tab-title">📊 Résumé du portefeuille</div><div class="tab-desc">Donut chart of decisions + PD distribution histogram</div></div>
+  <div class="tab-card"><div class="tab-num">Tab 2</div><div class="tab-title">⚠️ Analyse du risque</div><div class="tab-desc">Credit score bands bar + decisions by employment stacked bar</div></div>
+  <div class="tab-card"><div class="tab-num">Tab 3</div><div class="tab-title">💳 Distribution du crédit</div><div class="tab-desc">PD vs income scatter + expected loss by decision bar</div></div>
+  <div class="tab-card"><div class="tab-num">Tab 4</div><div class="tab-title">💰 Perte attendue</div><div class="tab-desc">Debt ratio box plot + PD × LGD bubble chart</div></div>
+  <div class="tab-card"><div class="tab-num">Tab 5</div><div class="tab-title">📋 Données complètes</div><div class="tab-desc">Top-10 risk table + portfolio aggregate statistics</div></div>
+  <div class="tab-card"><div class="tab-num">Tab 6</div><div class="tab-title">🔗 Power BI</div><div class="tab-desc">Embed frame for an external Power BI report + mockup fallback</div></div>
+</div>
+
+<!-- Tab 1 -->
+<h3>Tab 1 — Résumé du portefeuille</h3>
+
+<div class="chart-box">
+  <div class="chart-title">🍩 Donut Chart — Répartition des décisions</div>
+  <div class="chart-desc">
+    Shows the three decision segments (Approuvés, En attente, Refusés) as slices of a donut.
+    The centre of the donut displays the overall approval rate as a percentage.
+    Colour coding: green = approved, amber = pending, red = rejected.
+    The user can hover over each slice to see the exact client count.
+    <br><br>
+    <strong>What to look for:</strong> A healthy portfolio should have a large green slice.
+    A large red slice for a given loan amount means the amount is too high for most clients
+    in the portfolio — the manager might lower the simulated amount to find the "sweet spot."
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">📊 Histogram — Distribution des PD</div>
+  <div class="chart-desc">
+    Shows how PD scores are distributed across all clients as a bar chart (30 bins).
+    Two vertical dashed reference lines are drawn:
+    <ul style="margin-top:8px">
+      <li><strong>Green dashed line at 30%</strong> — the approval threshold: clients to the left are generally approved</li>
+      <li><strong>Red dashed line at 60%</strong> — the rejection threshold: clients to the right are hard-rejected</li>
+    </ul>
+    The area between the two lines represents the "Pending" zone where manual review is needed.
+    <br><br>
+    <strong>What to look for:</strong> Most clients should cluster on the left (low PD).
+    A wide distribution or a hump near 30–60% suggests the portfolio has a significant moderate-risk segment.
+  </div>
+</div>
+
+<!-- Tab 2 -->
+<h3>Tab 2 — Analyse du risque</h3>
+
+<div class="chart-box">
+  <div class="chart-title">📊 Bar Chart — Répartition par score crédit</div>
+  <div class="chart-desc">
+    Clients are grouped into 5 credit score bands and displayed as a colour-coded bar chart:
+    <ul style="margin-top:8px">
+      <li>Excellent (750+) — dark green</li>
+      <li>Bon (700–749) — green</li>
+      <li>Correct (600–699) — amber</li>
+      <li>Faible (500–599) — red</li>
+      <li>Très faible (&lt;500) — dark red</li>
+    </ul>
+    <strong>What to look for:</strong> Ideally the majority of clients are in the 600+ bands.
+    A large "Très faible" bar is a portfolio quality concern.
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">📊 Stacked Bar — Décisions par statut d'emploi</div>
+  <div class="chart-desc">
+    For each employment category (Employed, Self-Employed, Unemployed, Retired, Student),
+    the bar is stacked by decision outcome (green = approved, amber = pending, red = rejected).
+    This makes it immediately obvious which employment segments carry the most risk.
+    <br><br>
+    <strong>What to look for:</strong> Unemployed and Student bars should have larger red/amber
+    portions. If Employed clients have a large red portion, the loan amount might be too high
+    or the portfolio has income quality issues.
+  </div>
+</div>
+
+<!-- Tab 3 -->
+<h3>Tab 3 — Distribution du crédit</h3>
+
+<div class="chart-box">
+  <div class="chart-title">🔵 Scatter Plot — PD vs Revenu</div>
+  <div class="chart-desc">
+    Each dot represents one client. The X-axis is monthly income (TND), the Y-axis is
+    the model's probability of default. Dots are colour-coded by decision outcome.
+    Hovering shows the client's name, credit score, and debt ratio.
+    <br><br>
+    <strong>What to look for:</strong> A clear downward trend (high income → lower PD) confirms
+    the model is behaving correctly. Outliers — high income but high PD — might indicate
+    clients with poor credit history or extreme loan-to-income ratios.
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">📊 Bar Chart — Perte attendue totale par décision</div>
+  <div class="chart-desc">
+    Shows the <em>sum</em> of Expected Loss grouped by decision outcome.
+    Counterintuitively, "Approved" clients often contribute significant total EL simply
+    because there are more of them — even though each individual EL is small.
+    <br><br>
+    <strong>What to look for:</strong> If the "Pending" bar is very large relative to
+    "Rejected," the bank might benefit from tightening the threshold — many borderline
+    cases carry significant aggregate risk.
+  </div>
+</div>
+
+<!-- Tab 4 -->
+<h3>Tab 4 — Perte attendue</h3>
+
+<div class="chart-box">
+  <div class="chart-title">📦 Box Plot — Distribution du taux d'endettement par décision</div>
+  <div class="chart-desc">
+    A box-and-whisker plot showing the distribution of debt ratios (monthly payment ÷ income)
+    for each decision group. The box shows the interquartile range (middle 50% of clients),
+    the line inside is the median, and individual dots are outliers.
+    <br><br>
+    <strong>What to look for:</strong> Rejected clients should have visibly higher debt ratios
+    than approved clients. The 40% hard-reject threshold should be visible as the ceiling for
+    most approved clients. Outliers in the Approved box above 40% are unusual — they may be
+    clients where other factors strongly compensated.
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">🫧 Bubble Chart — PD × LGD (taille = Perte attendue)</div>
+  <div class="chart-desc">
+    Each client is a bubble. The X-axis is PD, the Y-axis is LGD, and the <strong>size
+    of the bubble</strong> represents Expected Loss (larger = more EL). Colour = decision.
+    <br><br>
+    This is the most information-dense chart in the dashboard. It directly visualises
+    the EL formula: <strong>EL = PD × LGD × EAD</strong>. Clients in the upper-right quadrant
+    (high PD, high LGD) with large bubbles are the most dangerous loans in the portfolio.
+    <br><br>
+    <strong>What to look for:</strong> All approved clients (green) should cluster in the
+    lower-left. Any green bubbles in the upper-right quadrant indicate the model approved
+    clients that may carry significant risk — worth investigating.
+  </div>
+</div>
+
+<!-- Tab 5 -->
+<h3>Tab 5 — Données complètes</h3>
+
+<div class="chart-box">
+  <div class="chart-title">⚠️ Top 10 Clients à plus haut risque</div>
+  <div class="chart-desc">
+    A sortable table of the 10 clients with the highest PD scores. Columns: name, credit score,
+    income (TND), employment status, PD (%), LGD (%), expected loss (TND), decision.
+    The "Décision" column is colour-coded (green/amber/red background per cell).
+    <br><br>
+    This table is actionable — if these clients already have approved loans, the bank may
+    want to monitor them more closely or increase their IFRS 9 staging.
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">📐 Statistiques agrégées du portefeuille simulé</div>
+  <div class="chart-desc">
+    Four summary metrics across all clients:
+    <ul style="margin-top:8px">
+      <li><strong>PD moyenne</strong> — average PD across all clients (portfolio-level risk indicator)</li>
+      <li><strong>LGD moyenne</strong> — average loss given default (collateral quality indicator)</li>
+      <li><strong>Score crédit moyen</strong> — average credit score across the portfolio</li>
+      <li><strong>Dette/revenu moyen</strong> — average debt ratio (portfolio affordability indicator)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Tab 6 -->
+<h3>Tab 6 — Power BI</h3>
+
+<div class="chart-box">
+  <div class="chart-title">🔗 Power BI Embed Frame</div>
+  <div class="chart-desc">
+    This tab provides a bridge to <strong>Microsoft Power BI</strong> for advanced reporting.
+    The user can paste a Power BI "Publish to web" embed URL into the input field, and the
+    Power BI report renders directly inside the application in an iframe.
+    <br><br>
+    <strong>How to set it up:</strong>
+    <ol style="margin-top:8px">
+      <li>Run the ETL pipeline to generate <code>warehouse.db</code></li>
+      <li>Open Power BI Desktop → Get Data → connect to <code>warehouse.db</code></li>
+      <li>Import <code>fact_credit_decisions</code>, <code>dim_client</code>, <code>dim_date</code>, <code>dim_risk_band</code></li>
+      <li>Build visuals → File → Publish to web → copy the embed URL</li>
+      <li>Paste the URL in the CCMS Power BI tab input field</li>
+    </ol>
+    <br>
+    <strong>Mockup fallback:</strong> If no URL is configured, the tab shows a built-in
+    mockup with risk band distribution bars, a decision pie chart, and an EL-by-band bar —
+    so the tab is never empty.
+  </div>
+</div>
+
+<!-- 4. CSV Export -->
+<div class="sh"><div class="sh-num">4</div><div class="sh-title">CSV Export</div></div>
+
+<p>
+  At the top of the BI page, once results are loaded, an "⬇️ Exporter CSV" button appears.
+  Clicking it downloads the full mass analysis results as a CSV file
+  (<code>bi_mass_analysis.csv</code>), containing one row per client with all computed
+  risk metrics: PD, LGD, EAD, EL, debt ratio, loan-to-income, recommendation, etc.
+</p>
+
+<p>
+  This CSV can be imported into Excel, Power BI, or any analytics tool for further analysis.
+  It is the primary data handoff point between the CCMS system and external reporting tools.
+</p>
+
+<!-- 5. Risk Bands -->
+<div class="sh"><div class="sh-num">5</div><div class="sh-title">Risk Band Classification</div></div>
+
+<p>
+  Throughout the BI Dashboard, clients are grouped into four risk bands derived from their PD score:
+</p>
+
+<table>
+  <thead><tr><th>Band</th><th>PD Range</th><th>Colour</th><th>Management action</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Low</strong></td><td>PD &lt; 10%</td><td>Dark green</td><td>Standard monitoring — IFRS 9 Stage 1</td></tr>
+    <tr><td><strong>Medium</strong></td><td>10% ≤ PD &lt; 25%</td><td>Amber</td><td>Enhanced monitoring — IFRS 9 Stage 1/2 boundary</td></tr>
+    <tr><td><strong>High</strong></td><td>25% ≤ PD &lt; 50%</td><td>Red</td><td>Close monitoring — IFRS 9 Stage 2</td></tr>
+    <tr><td><strong>Very High</strong></td><td>PD ≥ 50%</td><td>Dark red</td><td>Intervention required — IFRS 9 Stage 3</td></tr>
+  </tbody>
+</table>
+
+<!-- 6. Connection to dashboard -->
+<div class="sh"><div class="sh-num">6</div><div class="sh-title">Connection to the Home Dashboard</div></div>
+
+<p>
+  The home page (Tableau de bord) has its own <strong>mini mass analysis widget</strong>
+  — a number input and an "Analyser tous les clients" button. When run from the home page:
+</p>
+<ul>
+  <li>The results are stored in <code>st.session_state.mass_analysis</code></li>
+  <li>A summary (4 KPIs + top-20 table + CSV download) appears on the home page</li>
+  <li>A button "Ouvrir le BI Dashboard complet" also appears, which copies the results into <code>st.session_state.bi_data</code> and navigates to the BI page — so the full 6-tab analysis appears <strong>instantly without re-fetching</strong></li>
+</ul>
+
+<p>This design means the user can quickly scan results on the home page and then drill into charts on the BI page in a single click — no repeated API calls.</p>
+
+<!-- Footer -->
+<div style="margin-top:64px; padding-top:20px; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:0.82rem;">
+  CCMS Atijari Bank &nbsp;·&nbsp; ML &amp; BI Detailed Documentation &nbsp;·&nbsp; Tunisia · TND
+</div>
+
+</div>
+</body>
+</html>

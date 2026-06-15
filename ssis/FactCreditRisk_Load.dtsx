@@ -1,0 +1,409 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2026-06-08"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CCMS-BI"
+  DTS:CreatorName="CCMS"
+  DTS:DTSID="{B3F71A2C-8E4D-4A19-9C6B-7D2E1F83A5B0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="FactCreditRisk_Load"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{D4A82C1E-6F3B-4D7A-8E19-3C5F0A9B72D6}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  
+  <!-- Connection Managers -->
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1A7C3E5D-B92F-4681-A5D3-8E6F2C4B19A7}"
+      DTS:ObjectName="SourceDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Operational;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WarehouseDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2B8D4F6E-CA30-4792-B6E4-9F7G3D5C20B8}"
+      DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CCMS_Warehouse;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+
+  <!-- Variables -->
+  <DTS:Variables />
+
+  <!-- Executables -->
+  <DTS:Executables>
+
+    <!-- Task 1: Execute SQL Task - Populate dim_risk_band -->
+    <DTS:Executable
+      DTS:refId="Package\SQL - Populate dim_risk_band"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Deletes and repopulates the dim_risk_band reference table"
+      DTS:DTSID="{C5E93A7F-DB41-4893-C7F5-0A8H4E6D31C9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Populate dim_risk_band"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"
+          SQLTask:Connection="Package.ConnectionManagers[WarehouseDB]"
+          SQLTask:SqlStatementSource="DELETE FROM dim_risk_band;
+INSERT INTO dim_risk_band (risk_sk, band_label, pd_min, pd_max, color_hex) VALUES (1, 'Low', 0.00, 0.10, '#1D9E75');
+INSERT INTO dim_risk_band (risk_sk, band_label, pd_min, pd_max, color_hex) VALUES (2, 'Medium', 0.10, 0.25, '#EF9F27');
+INSERT INTO dim_risk_band (risk_sk, band_label, pd_min, pd_max, color_hex) VALUES (3, 'High', 0.25, 0.50, '#E24B4A');
+INSERT INTO dim_risk_band (risk_sk, band_label, pd_min, pd_max, color_hex) VALUES (4, 'Very High', 0.50, 1.00, '#A32D2D');" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Task 2: Data Flow Task - Load fact_credit_risk -->
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load fact_credit_risk"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task to classify credit risk and load into fact_credit_risk"
+      DTS:DTSID="{D6FA4B80-EC52-4904-D8G6-1B9I5F7E42DA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load fact_credit_risk"
+      DTS:TaskContact="Performs high-performance ETL operations;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <!-- OLE DB Source - fact_credit_decisions -->
+            <component
+              refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;7"
+              description="OLE DB Source - reads from fact_credit_decisions in warehouse"
+              name="OLE DB Source - fact_credit_decisions"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand">SELECT client_sk, date_sk, probability_of_default, loss_given_default, exposure_at_default, expected_loss FROM [dbo].[fact_credit_decisions]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WarehouseDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[client_sk]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[client_sk]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[client_sk]"
+                      name="client_sk" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[date_sk]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[date_sk]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[date_sk]"
+                      name="date_sk" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[probability_of_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[probability_of_default]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[probability_of_default]"
+                      name="probability_of_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[loss_given_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[loss_given_default]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[loss_given_default]"
+                      name="loss_given_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[exposure_at_default]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[exposure_at_default]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[exposure_at_default]"
+                      name="exposure_at_default" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[expected_loss]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[expected_loss]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[expected_loss]"
+                      name="expected_loss" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[client_sk]"
+                      dataType="i4"
+                      name="client_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[date_sk]"
+                      dataType="i4"
+                      name="date_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[probability_of_default]"
+                      dataType="r8"
+                      name="probability_of_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[loss_given_default]"
+                      dataType="r8"
+                      name="loss_given_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[exposure_at_default]"
+                      dataType="r8"
+                      name="exposure_at_default" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].ExternalColumns[expected_loss]"
+                      dataType="r8"
+                      name="expected_loss" />
+                  </externalMetadataColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- Derived Column - Compute risk_band_sk and rename columns -->
+            <component
+              refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;0"
+              description="Computes risk_band_sk from probability_of_default and renames pd/lgd/ead columns"
+              name="Derived Column - Risk Classification"
+              version="0">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input].Columns[probability_of_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[probability_of_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input].Columns[loss_given_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[loss_given_default]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input].Columns[exposure_at_default]"
+                      cachedDataType="r8"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[exposure_at_default]" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output]"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[risk_band_sk]"
+                      dataType="i4"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[risk_band_sk]"
+                      name="risk_band_sk"
+                      expression="[probability_of_default] &lt; 0.10 ? 1 : ([probability_of_default] &lt; 0.25 ? 2 : ([probability_of_default] &lt; 0.50 ? 3 : 4))" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[pd]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[pd]"
+                      name="pd"
+                      expression="[probability_of_default]" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[lgd]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[lgd]"
+                      name="lgd"
+                      expression="[loss_given_default]" />
+                    <outputColumn
+                      refId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[ead]"
+                      dataType="r8"
+                      errorOrTruncationDisposition="FailComponent"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[ead]"
+                      name="ead"
+                      expression="[exposure_at_default]" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+
+            <!-- OLE DB Destination - fact_credit_risk -->
+            <component
+              refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support/default.asp;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination - fact_credit_risk"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowsetName">[dbo].[fact_credit_risk]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WarehouseDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[client_sk]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[client_sk]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[client_sk]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[date_sk]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[date_sk]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[date_sk]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[pd]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[pd]"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[pd]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[lgd]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[lgd]"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[lgd]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[ead]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[ead]"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[ead]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[expected_loss]"
+                      cachedDataType="r8"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss]"
+                      lineageId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output].Columns[expected_loss]" />
+                    <inputColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].Columns[risk_band_sk]"
+                      cachedDataType="i4"
+                      externalMetadataColumnId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[risk_band_sk]"
+                      lineageId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output].Columns[risk_band_sk]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="true">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[credit_risk_sk]"
+                      dataType="i4"
+                      name="credit_risk_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[client_sk]"
+                      dataType="i4"
+                      name="client_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[date_sk]"
+                      dataType="i4"
+                      name="date_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[pd]"
+                      dataType="r8"
+                      name="pd" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[lgd]"
+                      dataType="r8"
+                      name="lgd" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[ead]"
+                      dataType="r8"
+                      name="ead" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[expected_loss]"
+                      dataType="r8"
+                      name="expected_loss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input].ExternalColumns[risk_band_sk]"
+                      dataType="i4"
+                      name="risk_band_sk" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load fact_credit_risk.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load fact_credit_risk\OLE DB Source - fact_credit_decisions.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load fact_credit_risk.Paths[Derived Column Output]"
+              endId="Package\DFT - Load fact_credit_risk\OLE DB Destination - fact_credit_risk.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load fact_credit_risk\Derived Column - Risk Classification.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <!-- Precedence Constraints: SQL Task must succeed before Data Flow Task -->
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[SQL to DFT]"
+      DTS:CreationName=""
+      DTS:DTSID="{E7GB5C91-FD63-4A05-E9H7-2C0J6G8F53EB}"
+      DTS:From="Package\SQL - Populate dim_risk_band"
+      DTS:LogicalAnd="true"
+      DTS:ObjectName="SQL to DFT"
+      DTS:To="Package\DFT - Load fact_credit_risk"
+      DTS:Value="0" />
+  </DTS:PrecedenceConstraints>
+
+</DTS:Executable>
