@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# ML models (large binary files)
+*.joblib
+*.pkl
+*.pickle
+
+# Videos
+*.mkv
+*.mp4
+*.avi
+
+# Power BI
+*.pbix
+
+# DSN connection strings (may contain credentials)
+*.dsn
+
+# SQLite Browser project files
+*.sqbpro
+
+# Environment / secrets
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
